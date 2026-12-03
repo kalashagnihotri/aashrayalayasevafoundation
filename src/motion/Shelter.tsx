@@ -5,8 +5,8 @@ import { useDesktopMotion, useMotionPreference } from './preferences'
 
 const still = '/assets/aashrayalaya/motion/shelter-poster-wide-531.webp'
 
-export function Shelter({motion,poster,alt,caption,palette}:{
-  motion:string;poster?:string;alt?:string;caption?:string; palette:string
+export function Shelter({motion,poster,alt,caption}:{
+  motion:string;poster?:string;alt?:string;caption?:string
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [manual,setManual] = useState(false)
@@ -23,9 +23,10 @@ export function Shelter({motion,poster,alt,caption,palette}:{
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return
       observer.disconnect()
-      void import('./scene').then(({mountScene})=> {
+      void import('./shelter-image').then(({animateShelterImage})=> {
         if (!active) return
-        dispose = mountScene(host,chapter,motion,palette,setReady)
+        dispose = animateShelterImage(host,chapter,motion)
+        setReady(true)
       }).catch(()=>{if (active) setReady(false)})
     },{rootMargin:'120px'})
     observer.observe(host)
@@ -35,14 +36,14 @@ export function Shelter({motion,poster,alt,caption,palette}:{
       dispose?.()
       setReady(false)
     }
-  },[desktop,manual,motion,palette,preference])
+  },[desktop,manual,motion,preference])
 
   return <figure className="shelter">
-    <div ref={ref} className="model" data-ready={ready && !manual}>
+    <div ref={ref} className="shelter-image-frame" data-ready={ready && !manual}>
       <img className="shelter-poster" src={poster || still} alt={alt || 'Symbolic illustration of an open doorway between layered hills'} width="531" height="332" loading="lazy"/>
     </div>
     <figcaption>{caption || 'Concept illustration · The Shelter'}</figcaption>
     {(ready || manual) && desktop && motion !== 'off' && preference === 'enabled' &&
-      <button type="button" className="still" onClick={()=>setManual(!manual)}>{manual ? 'Enable scene motion' : 'Use still illustration'}</button>}
+      <button type="button" className="still" onClick={()=>setManual(!manual)}>{manual ? 'Enable image motion' : 'Use still illustration'}</button>}
   </figure>
 }

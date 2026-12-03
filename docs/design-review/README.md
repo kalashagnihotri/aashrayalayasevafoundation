@@ -1,5 +1,7 @@
 # Homepage visual review
 
+The later [Through the Door motion review](../motion-review/README.md) covers the model-free version. The scene frames below document the earlier visual review.
+
 The current homepage was captured directly from the running site at [127.0.0.1:3000](http://127.0.0.1:3000/). Its CMS reads release **4**, schema 1, checksum prefix `72008d6b62ee` and motion preference `low`. The same release was active after the review. The full-page screenshots use the still version of The Shelter so that each page can be compared at a consistent scroll state.
 
 | Homepage | Local preview | Desktop, 1440px | Mobile, 390px |

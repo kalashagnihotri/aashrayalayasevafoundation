@@ -101,3 +101,7 @@ The local design uses the planned chapter order and two foreground editorial rev
 ### Homepage visual review gate · 4 December 2026
 
 The owner paused feature development and requested two local homepage concepts for visual approval. Threshold and Courtyard remain review routes. Continue visual work across the public site only after the owner selects a direction. The current homepage continues to use published CMS release 4.
+
+### Photographic motion study · 4 December 2026
+
+The owner requested stronger native-scroll storytelling and removal of the exterior model. Through the Door uses a portrait aperture, chapter text handoffs, a floral reveal, a photographic foothills zoom and a manipulable collage. Existing Shelter presentations use image art. Owner review precedes wider adoption of the new composition.

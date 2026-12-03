@@ -89,7 +89,7 @@ export function Section({ s, theme, admission }: { s: SectionData; theme: Theme;
         <div className="shelter-narrative">{copy}{entries.length > 0 && <ul className="shelter-beats">
           {entries.map((entry, i) => <li key={i}><h3>{entry.title}</h3><p>{entry.body}</p></li>)}
         </ul>}</div>
-        <Shelter motion={motion} poster={s.image} alt={s.imageAlt} caption={s.imageCaption} palette={theme.palette}/>
+        <Shelter motion={motion} poster={s.image} alt={s.imageAlt} caption={s.imageCaption}/>
       </>
       break
     case 'gallery':

@@ -4,7 +4,7 @@ import { ChapterMenu } from './ChapterMenu'
 
 const root = '/assets/aashrayalaya'
 
-export type Concept = 'threshold' | 'courtyard'
+export type Concept = 'threshold' | 'courtyard' | 'journey'
 
 export const images = {
   arrival: { id: 'homepage/hero-portrait-1122', width: 1122, height: 1402, alt: 'An older woman in a green shawl sits by a timber doorway overlooking wooded hills.' },
@@ -91,7 +91,9 @@ export function Foundation({ concept }: { concept: Concept }) {
       </nav>
       <nav aria-label="Local design review">
         <a href="/">Current homepage</a>
-        <a href={concept === 'threshold' ? '/design/courtyard' : '/design/threshold'}>{concept === 'threshold' ? 'View Courtyard concept' : 'View Threshold concept'}</a>
+        {concept !== 'journey' && <a href="/design/journey">View Through the Door</a>}
+        {concept !== 'threshold' && <a href="/design/threshold">View Threshold concept</a>}
+        {concept !== 'courtyard' && <a href="/design/courtyard">View Courtyard concept</a>}
       </nav>
     </div>
   </footer>

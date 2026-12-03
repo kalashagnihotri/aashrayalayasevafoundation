@@ -22,3 +22,9 @@ Read the complete planning set and implemented the remaining homepage storyboard
 - Captured the current homepage directly from revision 4 at desktop and mobile widths. Threshold and Courtyard are separate, local-demo-only previews. The existing public pages, CMS and intake systems remain in service.
 - DR-A1 and DR-A2 used the Antigravity CLI with Gemini 4 Hydrogen for independent critiques of the baseline and both concepts. Findings informed the mobile chapter menu, caption placement and link hierarchy. DR-B1 reviewed accessibility and fallback behaviour from the isolated preview source and browser evidence.
 - Browser captures, responsive and motion checks, artwork briefs and preview links are in [the homepage visual review](design-review/README.md). Awaiting owner selection before extending a design.
+
+## Photographic motion study
+
+Through the Door at `/design/journey` uses native-scroll chapters, a moving portrait aperture, unfolding petals, an image-only Shelter chapter and a touch/keyboard collage. Removed the exterior rendering implementations from the public site and preview routes. The active CMS release still provides the current homepage content and approved image.
+
+MOTION-02 used Antigravity for the bounded progress component. MOTION-03 reviewed rendered desktop and mobile chapter frames. [The photographic motion review](motion-review/README.md) contains the preview, captures and verification.

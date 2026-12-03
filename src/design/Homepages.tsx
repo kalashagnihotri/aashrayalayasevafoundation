@@ -27,7 +27,7 @@ export function Threshold() {
         </div>
       </section>
 
-      <ShelterChapter concept="threshold" />
+      <ShelterChapter />
 
       <section className="threshold-life" id="life" aria-labelledby="threshold-life">
         <h2 id="threshold-life">Life, in good<br />company.</h2>
@@ -84,7 +84,7 @@ export function Courtyard() {
         </div>
       </section>
 
-      <ShelterChapter concept="courtyard" />
+      <ShelterChapter />
 
       <section className="courtyard-life" id="life" aria-labelledby="courtyard-life-title">
         <div className="courtyard-life-mast">

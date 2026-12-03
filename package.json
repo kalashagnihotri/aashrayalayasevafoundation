@@ -15,6 +15,7 @@
     "test": "node --env-file=.env --import tsx --test --test-force-exit --test-timeout=60000 tests/*.test.ts",
     "payload": "payload",
     "qa": "node --env-file=.env scripts/qa.mjs",
+    "qa:journey": "node scripts/qa-journey.mjs",
     "assets:apply": "node --env-file=.env --import tsx scripts/adopt-assets.ts",
     "migrate": "node --env-file=.env --import tsx node_modules/payload/bin.js migrate --disable-transpile",
     "design:apply": "node --env-file=.env --import tsx scripts/adopt-editorial-design.ts"

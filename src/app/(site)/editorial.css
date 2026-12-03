@@ -173,7 +173,7 @@
 .shelter-beats li { padding-block: 1.35rem; border-bottom: 1px solid #6d8573; }
 .shelter-beats h3 { font-size: clamp(1.4rem,2.4vw,2rem); line-height: 1.2; }
 .shelter-beats p { margin-block-start: .35rem; color: #e2ebdf; }
-.chapter-shelter .model { aspect-ratio: 1.74; }
+.chapter-shelter .shelter-image-frame { aspect-ratio: 1.74; }
 .chapter-shelter .shelter-poster { object-position: center 54%; }
 .chapter-shelter .still { min-height: 44px; }
 .editorial-video { grid-column: 1/-1; }
