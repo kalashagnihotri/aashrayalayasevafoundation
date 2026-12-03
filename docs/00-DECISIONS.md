@@ -1,0 +1,83 @@
+# Decision register and approval gates
+
+**Status:** Owner-approved facts + proposed baseline; not launch authorization. IDs are stable. Record changes with date, owner and impact. Unresolved facts must never be invented to unblock a task.
+
+## Confirmed (owner statements)
+
+| ID | Decision |
+|---|---|
+| C01 | Name: AASHRAYALAYA SEVA FOUNDATION. Location: Mehre, Barsar, Hamirpur, Himachal Pradesh, India. Verify postal spelling/address and coordinates before publication. |
+| C02 | Newly registered, no existing website/social presence. Design for the intended mature institution; public copy must reflect what is actually available. |
+| C03 | Free elder care, no fees charged to residents; supported by charity. |
+| C04 | Main audiences: elderly people, families/applicants, prospective visitors, donors, volunteers and supporters. |
+| C05 | Public functions: admission applications, visit requests, volunteering, donations, contact and information. |
+| C06 | English only at launch. No language switcher. |
+| C07 | Admission eligibility not finalized; configurable, no automated approval/rejection. |
+| C08 | Build donation functionality but enable only when legally and operationally ready. |
+| C09 | Admin scope: website CMS plus public applications, bookings, donation records and enquiries. No clinical/resident management system. |
+| C10 | Visual identity blends Himalayan nature, Indian cultural/spiritual influences and inclusion. User wants extraordinary but restrained, responsive UI and meaningful GSAP/Three.js. |
+| C11 | Selected working logo: `../assets/brand/approved-logo-reference.webp` (forest-green A, house/mountains, leafy gold branch, supporting hand, full wordmark). No other logo is approved. |
+| C12 | ChatGPT handles planning/research; Codex handles implementation. User reports skill installation complete. Keep context use efficient. No application work until plan approval. |
+
+## Proposed implementation decisions (approve before corresponding milestone)
+
+| ID | Recommendation | Why / impact |
+|---|---|---|
+| P01 | Editorial creative direction, “A place to belong.”; contour/threshold motif; no luxury or pity framing | Connects the logo to the website without making every section branded or ornate. |
+| P02 | Newsreader + Source Sans 3, forest/ivory palette with restrained gold, accessible semantic tokens | Reversible through theme editor; production font licensing and contrast testing required. |
+| P03 | Homepage with human-first hero and one optional lower-page 3D scene, not a pinned all-page scroll world | Good storytelling, accessibility and mobile performance; if prototype fails, use static or CSS/SVG version. |
+| P04 | Next.js App Router + TypeScript + Payload CMS + PostgreSQL; single modular app | Avoid rebuilding auth/CMS/draft/version infrastructure. Verify package compatibility before scaffolding. See 11. |
+| P05 | Section registry, approved layout variants, typed tokens, preview and atomic site release pointer | Fully configurable without layout/privilege corruption. |
+| P06 | Minimal public intake and staff case workflow; no public accounts or medical documents at launch | Reduce friction and privacy risk. If more details necessary, collect via approved secure process after human contact. |
+| P07 | Appointment requests rather than guaranteed slots initially; staff confirms and handles availability | No false confirmation of visit before staffing/location readiness. |
+| P08 | Payment adapter; initial domestic INR only when approved; test mode in staging; recurring, refund, receipt and reconciliation support | Provider and compliance gates are required; no promise of current approval. |
+| P09 | Role-based operations, invited admin users, MFA through vetted provider or proven equivalent, audit records, independent operational feature gates | Limit sensitive record access; no public signup. |
+| P10 | Managed Node hosting, PostgreSQL and durable object storage; India region where feasible following legal/contract review | Cost/availability/vendor choice pending. Avoid relying on ephemeral disk. |
+| P11 | WCAG 2.2 AA target, Core Web Vitals good thresholds, explicit performance budgets | Required for audience; targets, not claims of conformance. |
+| P12 | Staged delivery: verified information site and interest/contact first; actual applications/visits/volunteers only when ready; donations last | Build final-state capability without publishing unverified facts. |
+
+## Unresolved decisions and owners
+
+| ID | Owner must supply / validate | Blocks |
+|---|---|---|
+| U01 | Registered legal name/entity type, registration identifier, date, verified certificates; authorized trustees/contacts | Legal and transparency copy; public claims |
+| U02 | Precise postal address, location pin, phone, official email, working hours, domain | Contact/visit launch, local SEO |
+| U03 | Site availability, operational status, capacity and staffing; verified service list and scope of medical support | Care service availability; admission/visit activation |
+| U04 | Eligibility/assessment criteria, referral path, waitlist rules, contact SLA, consent text | Actual admissions; interest form approval |
+| U05 | Visit policy, accessibility needs, time windows, assigned staff and confirmations | Booking activation |
+| U06 | Volunteer minimum age, safeguarding/background check process, supervision and role availability | Volunteer application activation |
+| U07 | Bank account, provider KYC, applicable charitable registration/tax provisions, current donation receipt/reporting rules, domestic/foreign source restrictions | All live fundraising; tax claims; foreign contribution |
+| U08 | Data fiduciary/controller responsibilities, privacy notice, retention, deletion/rights process, vendor contracts and breach response | Real personal data collection |
+| U09 | Logo vector refinement, trademark similarity check, usage rights, asset approvals, final brand copy | Final production identity (not local prototype) |
+| U10 | Budget, hosting region/processor arrangements, domain/SSL, backup targets, admin identities and responsibilities | Production infrastructure |
+| U11 | Actual photography and releases, signed staff/facility evidence, event/news content | Verified facility/resident/gallery publications |
+| U12 | Review desktop/mobile static art direction and 3D prototype, then approve motion | Production design and motion rollout |
+
+## Operational feature policy (not CMS cosmetic toggles)
+
+| Feature | Default production state | Activation evidence |
+|---|---|---|
+| Public informational pages | Draft until reviewed; publish independently of operations | Legal identity/contact copy and assets approved |
+| General enquiry | Off until contact channel and privacy process approved | U02, U08 |
+| Admission | `information_only`; optional `interest_open` then `application_open` | U03/U04/U08 as appropriate; never imply admission guaranteed |
+| Visit | `information_only` then `request_open`; no promise of instant booking | U02/U03/U05/U08 |
+| Volunteer | `information_only` then `application_open` | U06/U08 |
+| Domestic one-time donations | `disabled`; test only on staging | U07/U08, provider test/reconciliation/authorized approval |
+| Recurring giving | Disabled separately | Active domestic policy plus mandate/cancellation/refund support |
+| Foreign-source donations | Disabled; not activated by currency or nationality inference | Specific current legal approval and verified compliant banking/workflow, explicit separate implementation review |
+| Tax-deductibility/benefit claims | Off | Verified applicable approval and reporting procedure |
+| 3D | Optional, can be turned off globally | U12 + performance/accessibility acceptance |
+
+Administrative feature changes are authenticated, capability-scoped, audited, and cannot be activated merely by changing labels or a CMS page. Public endpoints enforce the same gate on every request. Rollback of design/content must not re-enable operations.
+
+## Approval gates
+
+- G0: owner accepts planning baseline, chooses tech recommendation and milestone M1.
+- G1: verified local dev stack and initial content schema; no real submissions.
+- G2: static homepage concept accepted in desktop/mobile; then visual development.
+- G3: site CMS, editing and preview/publish demonstrably safe.
+- G4: workflows approved/tested with fake data; operational readiness separately approved.
+- G5: motion prototype meets budgets and is accepted; fallback remains default if not.
+- G6: release audit and operational owner sign-off; legal gates control each feature individually.
+
+All proposed decisions are recommendations from the planning exercise; user has not yet approved the full implementation baseline. No legal or technical compatibility certification is implied.
