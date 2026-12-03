@@ -232,6 +232,41 @@ async function reducedMotion() {
   } finally { await ctx.close() }
 }
 
+async function editorialStoryboard() {
+  const ctx = await context({reducedMotion:'no-preference'})
+  try {
+    const page = await ctx.newPage()
+    await visit(page,'/')
+    const chapters = await page.locator('main h2').allTextContents()
+    const expected = [
+      'The spirit of seva.','Care in everyday life.','The meaning of home.','Life, in good company.',
+      'Finding the right home.','Free care is a shared effort.','The foundation, in the open.',
+      'Growing old should never mean growing alone.',
+    ]
+    const positions = expected.map(title => chapters.indexOf(title))
+    assert.ok(positions.every((position,i) => position >= 0 && (i === 0 || position > positions[i-1])))
+    assert.equal(await page.locator('main .chapter-steps ol li').count(),3)
+    assert.equal(await page.locator('main .editorial-mosaic img').count(),3)
+    await page.locator('.editorial-mosaic').scrollIntoViewIfNeeded()
+    for (const image of await page.locator('.editorial-mosaic img').all()) {
+      await image.evaluate(node=>node.decode())
+    }
+    await page.locator('main .editorial-mosaic').screenshot({path:path.join(screenshotDir,'life-gallery.png')})
+    report.screenshots.push(path.join(screenshotDir,'life-gallery.png'))
+    await page.getByRole('button',{name:'Reduce motion',exact:true}).click()
+    assert.equal(await page.getByRole('button',{name:'Reduce motion',exact:true}).getAttribute('aria-pressed'),'true')
+    await visit(page,'/care/daily-living')
+    const crumb = page.getByRole('navigation',{name:'Breadcrumb'})
+    assert.ok(await crumb.getByRole('link',{name:/care/i}).isVisible())
+    await visit(page,'/')
+    await page.waitForFunction(()=>localStorage.getItem('aashrayalaya-motion')==='still')
+    await page.locator('.model').scrollIntoViewIfNeeded()
+    assert.equal(await page.locator('.model canvas').count(),0)
+    await page.getByRole('button',{name:'Reduce motion',exact:true}).click()
+    assert.equal(await page.getByRole('button',{name:'Reduce motion',exact:true}).getAttribute('aria-pressed'),'false')
+  } finally { await ctx.close() }
+}
+
 async function desktopShelter() {
   const ctx = await context({reducedMotion:'no-preference'})
   try {
@@ -246,6 +281,26 @@ async function desktopShelter() {
     await page.getByRole('button',{name:'Use still illustration'}).click()
     await model.locator('canvas').waitFor({state:'detached'})
     assert.ok(await model.locator('img').isVisible())
+  } finally { await ctx.close() }
+}
+
+async function shelterWithoutWebGL() {
+  const ctx = await context({reducedMotion:'no-preference'})
+  try {
+    await ctx.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function(type,...args) {
+        if (type.startsWith('webgl')) return null
+        return original.call(this,type,...args)
+      }
+    })
+    const page = await ctx.newPage()
+    await visit(page,'/')
+    const model = page.locator('.model')
+    await model.scrollIntoViewIfNeeded()
+    assert.ok(await model.locator('img').isVisible())
+    assert.equal(await model.locator('canvas').count(),0)
+    assert.ok(await page.getByRole('heading',{name:'Shelter is more than a roof.'}).isVisible())
   } finally { await ctx.close() }
 }
 
@@ -423,7 +478,9 @@ async function suite() {
   await screenshotMatrix(page, '/admissions', 'admissions')
   await check('mobile keyboard skip link and admission navigation', () => navigationChecks(page))
   await check('reduced-motion shelter', reducedMotion)
+  await check('homepage chapters, nested breadcrumbs and persisted motion control', editorialStoryboard)
   await check('desktop shelter and manual fallback', desktopShelter)
+  await check('static Shelter and readable story without WebGL', shelterWithoutWebGL)
   await check('landscape composition comparison', compareHomepage)
   await check('synthetic intake and private staff case', () => intake(page), 90_000)
   await check('no-JavaScript information journey', noJavaScript)

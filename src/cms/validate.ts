@@ -1,6 +1,6 @@
 import { illustrationByUrl, logoOptions } from '@/content/assets'
 import {
-  bundledImages, defaultTheme, densities, sectionKinds,
+  bundledImages, defaultTheme, densities, imageCrops, motionPresets, sectionKinds, sectionVariants,
   type PageData, type SectionData, type SiteData, type Theme,
 } from './types'
 
@@ -84,6 +84,7 @@ function imageData(source: Obj, preview: boolean, snapshot: boolean) {
     focalX:bounded(d.focalX,0.5,0,1,'horizontal focal point'),
     focalY:bounded(d.focalY,0.5,0,1,'vertical focal point'),
   })
+  const imageCrop = source.imageCrop ? options(source.imageCrop,imageCrops,'image crop') : undefined
   if (source.asset) {
     const media = object(source.asset)
     if (media.status === 'withdrawn' || (!preview && media.status !== 'approved')) throw new ContentError('Replace or remove the unapproved or withdrawn image.')
@@ -103,7 +104,7 @@ function imageData(source: Obj, preview: boolean, snapshot: boolean) {
     throw new ContentError('Choose a listed image or a media library asset.')
   }
   const concept = illustrationByUrl.get(image)
-  return { ...crop(source), image, imageAlt: optional(source.imageAlt, 'image description', 240) ?? concept?.alt, imageCaption: optional(source.imageCaption, 'caption', 440) }
+  return { ...crop(source), image, imageCrop, imageAlt: optional(source.imageAlt, 'image description', 240) ?? concept?.alt, imageCaption: optional(source.imageCaption, 'caption', 440) }
 }
 
 function videoData(source:Obj, preview:boolean, snapshot:boolean) {
@@ -141,14 +142,16 @@ function section(input: unknown, preview: boolean, snapshot: boolean): SectionDa
     id: optional(s.id, 'section identifier', 100), kind: options(s.kind, sectionKinds, 'section type'),
     title: words(s.title, 'section title', 220), body: optional(s.body, 'section text', 8000),
     href, label: optional(s.label, 'link label', 100), ...imageData(s, preview, snapshot), ...videoData(s,preview,snapshot),
-    variant: s.variant ? options(s.variant, ['standard','inset','split'] as const, 'section layout') : undefined,
+    variant: s.variant ? options(s.variant, sectionVariants, 'section layout') : undefined,
+    motionPreset: s.motionPreset ? options(s.motionPreset,motionPresets,'animation preset') : undefined,
+    motionDuration: s.motionDuration == null ? undefined : bounded(s.motionDuration,650,150,800,'section animation duration'),
     density: s.density ? options(s.density, densities, 'section spacing') : undefined,
     mobileDensity: s.mobileDensity ? options(s.mobileDensity, densities, 'mobile spacing') : undefined,
     alignment: s.alignment ? options(s.alignment, ['start','center'] as const, 'alignment') : undefined,
     surface: s.surface ? options(s.surface, ['paper','mist','forest'] as const, 'section surface') : undefined,
     items: list(s.items ?? [], 40, 'section entries').map(raw => {
       const item = object(raw)
-      return { title: words(item.title, 'entry title', 220), body: optional(item.body, 'entry text', 8000) ?? '', href: item.href ? link(item.href) : undefined }
+      return { title: words(item.title, 'entry title', 220), body: optional(item.body, 'entry text', 8000) ?? '', href: item.href ? link(item.href) : undefined, ...imageData(item,preview,snapshot) }
     }),
   }
 }
@@ -164,7 +167,7 @@ export function cleanPage(input: unknown, preview = false, snapshot = false): Pa
   return {
     path: p.path, title: words(p.title, 'page title', 220), intro: words(p.intro, 'introduction', 3000),
     eyebrow: optional(p.eyebrow, 'eyebrow', 140), description: optional(p.description, 'description', 400),
-    ...imageData(p, preview, snapshot), heroPrimary:action(p.heroPrimary), heroSecondary:action(p.heroSecondary), sections,
+    ...imageData(p, preview, snapshot), heroVariant:p.heroVariant ? options(p.heroVariant,['threshold','landscape'] as const,'hero layout') : undefined, heroPrimary:action(p.heroPrimary), heroSecondary:action(p.heroSecondary), sections,
   }
 }
 export function cleanSite(pageInputs: unknown[], settings: unknown, preview = false, snapshot = false): SiteData {
@@ -176,14 +179,23 @@ export function cleanSite(pageInputs: unknown[], settings: unknown, preview = fa
     const n = object(raw)
     return { label: words(n.label, 'navigation label', 80), href: link(n.href) }
   })
-  const urls = [...navigation.map(n => n.href), ...pages.flatMap(p => [p.heroPrimary?.href,p.heroSecondary?.href]), ...pages.flatMap(p => p.sections.flatMap(s => [s.href, ...s.items?.map(i => i.href) ?? []]))]
+  const footerGroups = cfg.footerGroups && list(cfg.footerGroups,4,'footer groups').length ? list(cfg.footerGroups,4,'footer groups').map(raw => {
+    const group = object(raw)
+    const links = list(group.links,10,'footer links').map(entry => {
+      const item = object(entry)
+      return {label:words(item.label,'footer link label',80),href:link(item.href)}
+    })
+    if (!links.length) throw new ContentError('Add a link to each footer group.')
+    return {title:words(group.title,'footer group title',80),links}
+  }) : undefined
+  const urls = [...navigation.map(n => n.href), ...(footerGroups?.flatMap(g=>g.links.map(n=>n.href)) ?? []), ...pages.flatMap(p => [p.heroPrimary?.href,p.heroSecondary?.href]), ...pages.flatMap(p => p.sections.flatMap(s => [s.href, ...s.items?.map(i => i.href) ?? []]))]
   for (const url of urls) {
     if (url?.startsWith('/') && !paths.has(url)) throw new ContentError(`The link to ${url} needs a matching page.`)
   }
   const logo = cfg.logo ? words(cfg.logo, 'logo', 160) : undefined
   if (logo && !logoOptions.some(option => option.value === logo)) throw new ContentError('Choose an approved logo.')
-  return { pages, theme: validateTheme(cfg.theme ?? defaultTheme), navigation, footer: words(cfg.footer, 'footer', 600), logo }
+  return { pages, theme: validateTheme(cfg.theme ?? defaultTheme), navigation, footer: words(cfg.footer, 'footer', 600), logo, footerGroups }
 }
 export function referencedFiles(site: SiteData) {
-  return new Set(site.pages.flatMap(p => [p.image, ...p.sections.flatMap(s => [s.image,s.video])]).filter((s): s is string => !!s?.startsWith(uploadPrefix)).map(s => s.slice(uploadPrefix.length)))
+  return new Set(site.pages.flatMap(p => [p.image, ...p.sections.flatMap(s => [s.image,s.video,...(s.items?.map(item=>item.image) ?? [])])]).filter((s): s is string => !!s?.startsWith(uploadPrefix)).map(s => s.slice(uploadPrefix.length)))
 }

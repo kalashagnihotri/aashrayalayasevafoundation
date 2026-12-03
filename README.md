@@ -41,6 +41,8 @@ Stop the dev server before using `start` on the same port. With the site and dat
 
 For a fresh external local PostgreSQL database, set the loopback connection in `.env`, run `./scripts/npm run migrate`, then `./scripts/npm run seed`. The default bundled development workflow uses Payload schema push. An initial migration is versioned under `src/migrations/` and verified on an empty database. Seed also initializes the local giving ledger. Do not run a fresh migration against an existing schema-push database. For an earlier local demo seeded before the new imagery, `./scripts/npm run assets:apply` updates the legacy illustration slots while preserving custom media and unpublished content.
 
+For a previous local demo with the original storyboard, run the seed to update the local schema and then `./scripts/npm run design:apply`. The updater checks the original seeded page revisions and preserves existing staff edits. Fresh demos include the updated storyboard when seeded.
+
 The web-ready asset copies and manifest are tracked. The original `aashrayalaya-assets/` source pack stays in your workspace. See [asset manifest](docs/19-ASSET-MANIFEST.md), [status](docs/18-STATUS.md) and [implementation report](docs/20-IMPLEMENTATION-REPORT.md).
 
 ### Document index (read on demand)

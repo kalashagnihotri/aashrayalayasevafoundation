@@ -16,7 +16,8 @@
     "payload": "payload",
     "qa": "node --env-file=.env scripts/qa.mjs",
     "assets:apply": "node --env-file=.env --import tsx scripts/adopt-assets.ts",
-    "migrate": "node --env-file=.env --import tsx node_modules/payload/bin.js migrate --disable-transpile"
+    "migrate": "node --env-file=.env --import tsx node_modules/payload/bin.js migrate --disable-transpile",
+    "design:apply": "node --env-file=.env --import tsx scripts/adopt-editorial-design.ts"
   },
   "dependencies": {
     "next": "16.5.0",

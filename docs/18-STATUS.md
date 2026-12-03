@@ -12,3 +12,7 @@ The public demo and role-scoped staff workspace are integrated with a loopback P
 ## Verified local demonstration
 
 The optimized build serves the website on http://127.0.0.1:3000 and staff workspace on http://127.0.0.1:3000/admin. Type checks, lint, 18 automated tests and 98 Chromium checks passed. Screenshots, lab timings and remaining release work are recorded in [the implementation report](20-IMPLEMENTATION-REPORT.md).
+
+## Editorial design and motion pass
+
+Read the complete planning set and implemented the remaining homepage storyboard and design-system controls. Local release 4 includes the offset life gallery, admissions guide, participation, transparency and closing chapters. The Shelter follows the three scroll beats. The persistent motion option and missing-WebGL fallback were verified. The optimized build, 18 automated tests and 100 browser checks passed. See [the storyboard report and evidence](20-IMPLEMENTATION-REPORT.md#storyboard-implementation--4-december-2026).

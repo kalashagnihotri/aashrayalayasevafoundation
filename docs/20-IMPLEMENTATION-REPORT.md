@@ -31,3 +31,23 @@ The website runs at [127.0.0.1:3000](http://127.0.0.1:3000/) and the staff works
 - The package audit reports five moderate entries in the Payload PostgreSQL migration tooling dependency chain, with zero high or critical entries. Review the migration tooling update before any release.
 
 See [screenshots and browser results](screenshots/README.md).
+
+## Storyboard implementation · 4 December 2026
+
+Reviewed the complete planning set against the running application. Documents 00–04 establish the editorial identity, audience, truthful care claims and visitor journeys. Documents 05–08 specify the chapters, motion and illustration roles. Documents 09–13 govern configuration, workflows, privacy and payment gates. Documents 14–17 give the review matrix and operational evidence that remain necessary before any launch. The checkpoint and asset manifest were reconciled with the implementation.
+
+| Blueprint | Implemented design |
+|---|---|
+| H01–H02 | Threshold portrait, revised fluid type, two contour strokes, visible mission and direct pathways. The admission action uses the current server-side mode. |
+| H03–H04 | Human-connection photograph with one viewport-triggered GSAP reveal, followed by the care index and separately labelled concept image. |
+| H05 | Layered hills, leaf and warm doorway in a three-beat Three.js timeline. ScrollTrigger seeks through the scene while scrolling remains native. The copy, still image and route links remain available independently. |
+| H06–H08 | Offset gallery, ordered admissions guide and a separate participation section. The gallery receives one grouped reveal. |
+| H09–H12 | Updates can appear after verified entries are published. The demo uses no invented news. Foundation information, a closing invitation and responsive footer complete the current sequence. |
+
+The revised design uses secondary compositions on Care, Daily Living, Life, Support and Get Involved. Nested routes have breadcrumbs and published pages have canonical metadata. Editors can choose an approved hero layout, set image crops and focal points, add editorial gallery images, rearrange sections and footer groups, and choose bounded motion presets. Gallery library images participate in the existing media approval and withdrawal checks. Private previews show page design with submissions and checkout paused.
+
+The optimized build, type check, lint and 18 automated tests passed, including a fresh PostgreSQL migration and release rollback. Chromium passed 100 checks across all 28 routes and seven representative widths. The checks covered storyboard order, keyboard navigation, persisted motion preference, reduced motion, missing WebGL, no JavaScript, authenticated preview, and synthetic admission and giving. The tested axe views had zero violations.
+
+The final cold mobile samples showed median LCP of 2.27 seconds, CLS of 0.011 and 466 KiB transferred. Initial JavaScript was 153 KiB, fonts were 92 KiB and the portrait was 68 KiB. These are measurements at the previously documented local throttle settings. Owner visual sign-off, real-device profiling, assistive technology reviews and field metrics remain pending. [New browser evidence](screenshots/README.md#storyboard-and-motion-implementation)
+
+Firefox 159 and WebKit 27.2 passed reduced-motion home and admissions smoke checks at 390 and 1440 pixels. A Chromium desktop software WebGL profile measured 183 KiB of additional compressed JavaScript by the first Shelter frame. Across ten homepage-to-care navigation cycles, the scene rendered on scroll, made zero draw calls during the measured idle windows and added zero canvases to the Care page. [Cross-engine results](screenshots/design-engine-smoke.json) · [Shelter profile](screenshots/design-shelter-profile.json)

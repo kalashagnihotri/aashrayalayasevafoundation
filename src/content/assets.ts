@@ -6,7 +6,7 @@ export const illustrationsById = new Map(illustrations.map(asset => [asset.id, a
 export function illustration(id: string) {
   const asset = illustrationsById.get(id)
   if (!asset) throw new Error('Unknown illustration ' + id)
-  return { image: asset.default.url, imageAlt: asset.alt }
+  return { image: asset.default.url, imageAlt: asset.alt, focalX:asset.focal_point?.x, focalY:asset.focal_point?.y }
 }
 
 export const brandAssets = {

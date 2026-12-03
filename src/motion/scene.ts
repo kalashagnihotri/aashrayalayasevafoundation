@@ -1,30 +1,132 @@
-import * as THREE from 'three'
-import {gsap} from 'gsap'
-import {ScrollTrigger} from 'gsap/ScrollTrigger'
-gsap.registerPlugin(ScrollTrigger)
-export async function mountScene(host:HTMLElement,motion:string,onReady:(value:boolean)=>void){
- const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
- renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5))
- const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-4,4,2.45,-2.45,.01,30)
- const resources:{dispose:()=>void}[]=[]
- function mesh(shape:THREE.Shape,color:string,z:number,depth=.15){
-  const geometry=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:1,steps:1,bevelSize:.022,bevelThickness:.025,curveSegments:32})
-  const mat=new THREE.MeshStandardMaterial({color,roughness:1})
-  const m=new THREE.Mesh(geometry,mat);m.position.z=z;scene.add(m);resources.push(geometry,mat);return m
- }
- const sky=new THREE.Shape();sky.absarc(1.4,1.06,.42,0,Math.PI*2,false);mesh(sky,'#f4cc83',-1.4,.06)
- const ridges=['#96ad99','#819c81','#587c60','#355e48']
- for(let i=0;i<4;i++){const shape=new THREE.Shape();const y=.58-i*.42;shape.moveTo(-6,-2.9);shape.lineTo(-6,y-.2);shape.bezierCurveTo(-3,y+1.9,-1.9,y+.6,-.5,y-.1);shape.bezierCurveTo(1.7,y-.95,3.6,y+1.8,6,y+.6);shape.lineTo(6,-2.9);shape.closePath();mesh(shape,ridges[i],-1.05+i*.40)}
- const arch=new THREE.Shape();const outline=[[-.67,-.8],[-.67,.14],[0,.74],[.67,.14],[.67,-.8],[.48,-.8],[.48,.06],[0,.5],[-.48,.06],[-.48,-.8]]
- outline.forEach(([x,y],i)=>i?arch.lineTo(x,y):arch.moveTo(x,y));arch.closePath();mesh(arch,'#e1c48b',.26,.24)
- scene.add(new THREE.AmbientLight('#fff1d6',1.7));const key=new THREE.DirectionalLight('#fff0ce',2.6);key.position.set(-3,5,5);scene.add(key)
- host.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-hidden','true')
- let progress=.5,visible=true,disposed=false
- function draw(){if(disposed||document.hidden||!visible)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.left=-2.45*w/h;camera.right=-camera.left;camera.updateProjectionMatrix();camera.position.set((progress-.5)*(motion==='low'?.6:1.2),.32+progress*.17,8);camera.lookAt(0,-.07,0);renderer.render(scene,camera)}
- const resize=new ResizeObserver(()=>{renderer.setSize(host.clientWidth,host.clientHeight,false);draw()});resize.observe(host)
- const observer=new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)draw()});observer.observe(host)
- const trig=ScrollTrigger.create({trigger:host,start:'top bottom',end:'bottom top',onUpdate:s=>{progress=s.progress;draw()}})
- const lost=(e:Event)=>{e.preventDefault();cleanup();onReady(false)}
- function cleanup(){if(disposed)return;disposed=true;trig.kill();observer.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',draw);renderer.domElement.removeEventListener('webglcontextlost',lost);resources.forEach(r=>r.dispose());renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove()}
- document.addEventListener('visibilitychange',draw);renderer.domElement.addEventListener('webglcontextlost',lost);renderer.setSize(host.clientWidth,host.clientHeight,false);draw();onReady(true);return cleanup
+import {
+  AmbientLight, DirectionalLight, ExtrudeGeometry, Mesh, MeshStandardMaterial,
+  OrthographicCamera, Scene, Shape, WebGLRenderer,
+} from 'three'
+import { gsap, ScrollTrigger } from './gsap'
+
+const palettes: Record<string,string[]> = {
+  forest: ['#a2ad8f','#819775','#5d7e60','#355d49'],
+  clay: ['#c2ab86','#a3906f','#837653','#594e37'],
+  ink: ['#98a8ac','#789298','#536f76','#324f57'],
+}
+
+export function mountScene(host: HTMLElement, chapter: HTMLElement, intensity: string, palette: string, onReady: (value: boolean) => void) {
+  const renderer = new WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
+  const scene = new Scene()
+  const camera = new OrthographicCamera(-4,4,2.1,-2.1,.01,30)
+  const resources: { dispose: () => void }[] = []
+  function cutout(shape:Shape,color:string,z:number,depth=.16,light=0) {
+    const geometry = new ExtrudeGeometry(shape,{depth,steps:1,bevelSegments:1,bevelEnabled:true,bevelSize:.025,bevelThickness:.03,curveSegments:20})
+    const material = new MeshStandardMaterial({color,roughness:.98,emissive:color,emissiveIntensity:light})
+    const mesh = new Mesh(geometry,material)
+    mesh.position.z = z
+    scene.add(mesh)
+    resources.push(geometry,material)
+    return mesh
+  }
+
+  const sun = new Shape()
+  sun.absarc(1.9,.92,.43,0,Math.PI*2,false)
+  cutout(sun,'#e7bd78',-1.8,.035,.15)
+  const hills = (palettes[palette] ?? palettes.forest).map((color,i) => {
+    const hill = new Shape()
+    const height = .55-i*.39
+    hill.moveTo(-7,-3); hill.lineTo(-7,height)
+    hill.bezierCurveTo(-4,height+1.65,-2.7,height+.75,-.55,height-.18)
+    hill.bezierCurveTo(1.5,height-1.1,3.45,height+1.6,7,height+.36)
+    hill.lineTo(7,-3); hill.closePath()
+    return cutout(hill,color,-1.3+i*.44)
+  })
+  const portal = new Shape()
+  const outline = [[-.79,-.8],[-.79,.13],[0,.82],[.79,.13],[.79,-.8],[.57,-.8],[.57,.06],[0,.55],[-.57,.06],[-.57,-.8]]
+  outline.forEach(([x,y],i) => i ? portal.lineTo(x,y) : portal.moveTo(x,y))
+  portal.closePath()
+  cutout(portal,'#d7b884',.64,.34)
+
+  const opening = new Shape()
+  opening.moveTo(-.55,-.82); opening.lineTo(-.55,.045); opening.lineTo(0,.54)
+  opening.lineTo(.55,.045); opening.lineTo(.55,-.82); opening.closePath()
+  const doorway = cutout(opening,'#e0a05d',.48,.045,.12)
+  doorway.material.transparent = true
+  doorway.material.depthWrite = false
+
+  const leaf = new Shape()
+  leaf.moveTo(0,0); leaf.quadraticCurveTo(.18,.34,.56,.32)
+  leaf.quadraticCurveTo(.42,-.035,0,0)
+  const branch = cutout(leaf,'#b6a566',.72,.055)
+  branch.position.set(1.08,-.47,.72)
+  const smallLeaf = cutout(leaf,'#c5af71',.75,.04)
+  smallLeaf.scale.setScalar(.64)
+  smallLeaf.position.set(1.2,-.33,.75)
+  smallLeaf.rotation.z = .78
+
+  scene.add(new AmbientLight('#fff1dc',1.42))
+  const daylight = new DirectionalLight('#fff2d7',2.25)
+  daylight.position.set(-2,4,5)
+  scene.add(daylight)
+
+  const amount = intensity === 'low' ? .62 : 1
+  const cameraPath = { x:-.48*amount, y:.36, light:.15, separation:0, leaf:-.1 }
+  const story = gsap.timeline({paused:true,defaults:{ease:'power2.inOut'}})
+    .to(cameraPath,{x:-.22*amount,y:.41,light:.26,separation:.12,leaf:.03,duration:.25})
+    .to(cameraPath,{x:.35*amount,y:.29,light:1.04,separation:.57*amount,leaf:.26,duration:.4})
+    .to(cameraPath,{x:0,y:.32,light:.7,separation:.22*amount,leaf:.11,duration:.35})
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5))
+  renderer.domElement.setAttribute('aria-hidden','true')
+  host.appendChild(renderer.domElement)
+  let disposed = false
+  let visible = true
+  let progress = 0
+  function draw() {
+    if (disposed || document.hidden || !visible) return
+    story.progress(progress)
+    hills.forEach((hill,i)=>{hill.position.z = -1.3+i*.44-(3-i)*cameraPath.separation*.34})
+    branch.rotation.z = cameraPath.leaf
+    smallLeaf.rotation.z = .78 + cameraPath.leaf
+    doorway.material.opacity = .13 + .29 * cameraPath.light
+    doorway.material.emissiveIntensity = cameraPath.light
+    camera.position.set(cameraPath.x,cameraPath.y,8)
+    camera.lookAt(0,-.04,0)
+    renderer.render(scene,camera)
+  }
+  function resize() {
+    const {clientWidth:width,clientHeight:height} = host
+    if (!width || !height) return
+    camera.left = -2.1*width/height
+    camera.right = -camera.left
+    camera.updateProjectionMatrix()
+    renderer.setSize(width,height,false)
+    draw()
+  }
+  const scroll = ScrollTrigger.create({
+    trigger:chapter,start:'top 90%',end:'bottom 35%',
+    onUpdate:state=>{progress=state.progress;draw()},
+    onRefresh:state=>{progress=state.progress;draw()},
+  })
+  const size = new ResizeObserver(resize)
+  size.observe(host)
+  const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;draw()})
+  observer.observe(host)
+  const lost = (event:Event)=>{event.preventDefault();cleanup();onReady(false)}
+  function cleanup() {
+    if (disposed) return
+    disposed = true
+    scroll.kill()
+    story.kill()
+    observer.disconnect()
+    size.disconnect()
+    document.removeEventListener('visibilitychange',draw)
+    renderer.domElement.removeEventListener('webglcontextlost',lost)
+    resources.forEach(resource=>resource.dispose())
+    renderer.dispose()
+    renderer.forceContextLoss()
+    renderer.domElement.remove()
+  }
+  document.addEventListener('visibilitychange',draw)
+  renderer.domElement.addEventListener('webglcontextlost',lost)
+  progress = scroll.progress
+  resize()
+  onReady(true)
+  return cleanup
 }

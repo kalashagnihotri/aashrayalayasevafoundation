@@ -1,4 +1,5 @@
 import type { PageData } from '@/cms/types'
+import { illustration } from './assets'
 
 export const participationPages: PageData[] = [
   {
@@ -89,6 +90,7 @@ export const participationPages: PageData[] = [
   },
   {
     path: '/support',
+    ...illustration('H03'),
     eyebrow: 'Support our cause',
     title: 'Care is possible because people care.',
     intro: 'Our aim is to provide elder care without charging residents. We are building the foundation around charitable support and the time people choose to give.',
@@ -156,6 +158,7 @@ export const participationPages: PageData[] = [
   },
   {
     path: '/get-involved',
+    ...illustration('S01-ALT'),
     eyebrow: 'Get involved',
     title: 'Give your time. Share your kindness.',
     intro: 'A person who loves to read aloud and a local group with practical skills may have different ways to help. We are considering what those roles could look like as the home takes shape.',

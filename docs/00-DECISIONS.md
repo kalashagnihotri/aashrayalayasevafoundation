@@ -93,3 +93,7 @@ The owner approved M1–M9 for local development and synthetic testing. Use the 
 - Use the owner-supplied horizontal lockup and portrait opening. The landscape comparison remains in the review evidence. Portrait placement keeps the visitor’s next step near the mission and retains a view of the foothills.
 - Use the supplied Shelter study as the still image. Eligible desktop browsers can render a procedural doorway and four green ridgelines tied to native scroll.
 - Run payment and notification adapters in the local simulator. External provider test keys, verified delivery channels, real data and production activation remain separate decisions.
+
+### Storyboard follow-through · 4 December 2026
+
+The local design uses the planned chapter order and two foreground editorial reveals. The Shelter uses a scroll-scrubbed timeline within its chapter. Mobile and reduced-motion visitors receive the reading layout and still art. The CMS supports approved motion, crop, hero and footer options. The approved logo and supplied illustration pack remain the visual source. Owner sign-off on the design and motion is pending.

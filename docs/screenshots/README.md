@@ -14,3 +14,16 @@ Captured against the optimized local build in Chrome 157. The initial and full-p
 - [Landscape composition study](2026-12-03T19-42-39-336Z/comparison-landscape-1440.png)
 
 The [browser results](browser-results.json) list the 98 checks and axe scan targets. The [mobile timing samples](mobile-performance.json) are synthetic measurements on the local server.
+
+## Storyboard and motion implementation
+
+- [Desktop homepage, full length](2026-12-03T20-00-10-603Z/home-full-1440.png)
+- [Mobile homepage, full length](2026-12-03T20-00-10-603Z/home-full-390.png)
+- [Life gallery arrangement](2026-12-03T20-00-10-603Z/life-gallery.png)
+- [Three.js Shelter on desktop](2026-12-03T20-00-10-603Z/shelter-desktop-webgl.png)
+- [Shelter poster with reduced motion](2026-12-03T20-00-10-603Z/reduced-motion-shelter-390.png)
+- [Responsive Payload editor](2026-12-03T20-00-10-603Z/editor-responsive-preview.png)
+
+See the [100-check Chromium report](design-browser-results.json) and [cold mobile timing samples](design-mobile-performance.json).
+
+[Firefox and WebKit smoke results](design-engine-smoke.json) · [Desktop Shelter draw and navigation profile](design-shelter-profile.json)

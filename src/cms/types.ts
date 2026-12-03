@@ -1,42 +1,53 @@
 import { illustrations } from '@/content/assets'
-export const sectionKinds = ['editorial', 'links', 'faq', 'gallery', 'shelter', 'pathways', 'care', 'notice', 'steps', 'stories'] as const
+export const sectionKinds = ['editorial', 'links', 'faq', 'gallery', 'shelter', 'pathways', 'care', 'notice', 'steps', 'stories', 'participation', 'trust', 'closing'] as const
+export const motionPresets = ['none','micro','imageReveal','headlineAccent','depth','shelterScene'] as const
+export const imageCrops = ['natural','portrait','landscape','square'] as const
+export const sectionVariants = ['standard','inset','split','reverse'] as const
+export type MotionPreset = typeof motionPresets[number]
+export type ImageCrop = typeof imageCrops[number]
 export const densities = ['compact', 'normal', 'airy'] as const
 export type Density = typeof densities[number]
 
-export interface SectionData {
+export interface ImageData {
+  image?: string
+  imageAlt?: string
+  imageCaption?: string
+  focalX?: number
+  focalY?: number
+  imageCrop?: ImageCrop
+}
+export interface EntryData extends ImageData {
+  title: string
+  body: string
+  href?: string
+}
+export interface SectionData extends ImageData {
   id?: string
   kind: string
   title: string
   body?: string
   href?: string
   label?: string
-  image?: string
-  imageAlt?: string
-  imageCaption?: string
-  focalX?: number
-  focalY?: number
   video?: string
   videoTranscript?: string
   videoCaption?: string
-  items?: { title: string; body: string; href?: string }[]
+  items?: EntryData[]
+  motionPreset?: MotionPreset
+  motionDuration?: number
   density?: Density
-  variant?: 'standard' | 'inset' | 'split'
+  variant?: typeof sectionVariants[number]
   alignment?: 'start' | 'center'
   surface?: 'paper' | 'mist' | 'forest'
   mobileDensity?: Density
 }
 
-export interface PageData {
+export interface PageData extends ImageData {
   path: string
   title: string
   intro: string
   eyebrow?: string
   description?: string
-  image?: string
-  imageAlt?: string
-  imageCaption?: string
-  focalX?: number
-  focalY?: number
+  heroVariant?: 'threshold' | 'landscape'
   heroPrimary?: { href:string; label:string }
   heroSecondary?: { href:string; label:string }
   sections: SectionData[]
@@ -61,6 +72,7 @@ export interface SiteData {
   theme: Theme
   navigation: { label: string; href: string }[]
   footer: string
+  footerGroups?: {title:string; links:{label:string;href:string}[]}[]
   logo?: string
 }
 

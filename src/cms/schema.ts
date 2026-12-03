@@ -1,7 +1,7 @@
 import { illustrations, logoOptions } from '@/content/assets'
 import { APIError, type CollectionConfig, type Field, type GlobalConfig, type PayloadRequest } from 'payload'
 import { adminOnly, canEdit, canReview, deny, guardStaffCreate, hasRole, roles } from './access'
-import { bundledImages, defaultFooter, defaultNavigation, defaultTheme, densities, sectionKinds } from './types'
+import { bundledImages, defaultFooter, defaultNavigation, defaultTheme, densities, imageCrops, motionPresets, sectionKinds, sectionVariants } from './types'
 import { safeLink, safePath, validateTheme } from './validate'
 
 const text = (name: string, maxLength: number, required = false): Field => ({ name, type: 'text', maxLength, required })
@@ -12,7 +12,7 @@ const urlField: Field = { name: 'href', type: 'text', validate: (value:unknown) 
 const mediaFields = (): Field[] => [
   { name: 'asset', type: 'upload', relationTo: 'media', label: 'Media library image', admin: { description: 'A library image takes precedence over the bundled illustration.' } },
   {name:'focalX',type:'number',min:0,max:1,defaultValue:0.5},{name:'focalY',type:'number',min:0,max:1,defaultValue:0.5},
-  {name:'image',type:'select',options:bundledImages.map(value => ({value,label:illustrations.find(a => a.default.url === value)?.slug.replaceAll('-', ' ') ?? value}))}, text('imageAlt', 240), text('imageCaption', 400),
+  {name:'image',type:'select',options:bundledImages.map(value => ({value,label:illustrations.find(a => a.default.url === value)?.slug.replaceAll('-', ' ') ?? value}))}, text('imageAlt', 240), text('imageCaption', 400), select('imageCrop',imageCrops),
 ]
 
 export async function logChange(req: PayloadRequest, action: string, resource: string, revisionKey?: string) {
@@ -84,15 +84,16 @@ export const Pages: CollectionConfig = {
   fields: [
     {name:'path',type:'text',required:true,unique:true, validate: (value:unknown) => safePath(value) || 'Use a lowercase public page path.'},
     text('title',220,true), {name:'intro',type:'textarea',required:true,maxLength:3000}, text('eyebrow',140), text('description',400),
-    ...mediaFields(), revisionField,
+    select('heroVariant',['threshold','landscape']), ...mediaFields(), revisionField,
     ...['heroPrimary','heroSecondary'].map((name):Field => ({name,type:'group',fields:[urlField,text('label',100)]})),
     {name:'sections',type:'array',maxRows:24, labels:{singular:'Section',plural:'Sections'},fields:[
       {name:'kind',type:'select',options:[...sectionKinds],required:true},text('title',220,true),
       {name:'body',type:'textarea',maxLength:8000},urlField,text('label',100), ...mediaFields(),
       {name:'videoAsset',type:'upload',relationTo:'media',filterOptions:{mimeType:{equals:'video/mp4'}},label:'Optional video with transcript'},
-      {name:'items',type:'array',maxRows:40,fields:[text('title',220,true),{name:'body',type:'textarea',maxLength:8000},urlField]},
+      {name:'items',type:'array',maxRows:40,fields:[text('title',220,true),{name:'body',type:'textarea',maxLength:8000},urlField, {type:'collapsible',label:'Optional editorial image',admin:{initCollapsed:true},fields:mediaFields()}]},
       { type: 'collapsible', label: 'Appearance', admin: { initCollapsed: true }, fields: [
-        {name:'visible',type:'checkbox',defaultValue:true},select('variant',['standard','inset','split']),
+        {name:'visible',type:'checkbox',defaultValue:true},select('variant',sectionVariants),
+        select('motionPreset',motionPresets), {name:'motionDuration',type:'number',min:150,max:800,admin:{description:'In milliseconds. Visitor and system motion preferences take precedence.'}},
         select('density',densities), select('mobileDensity',densities), select('alignment',['start','center']),select('surface',['paper','mist','forest']),
       ] },
       {name:'schemaVersion',type:'number',defaultValue:1, min:1, max:1, admin:{hidden:true}},
@@ -112,6 +113,10 @@ export const Website: GlobalConfig = {
   fields:[
     {name:'navigation',type:'array',maxRows:16,required:true,defaultValue:defaultNavigation,fields:[text('label',80,true),{...urlField,required:true} as Field]},
     {name:'footer',type:'textarea',required:true,maxLength:600,defaultValue:defaultFooter},
+    {name:'footerGroups',type:'array',maxRows:4,admin:{description:'Optional ordered link groups. Standard groups appear when this list is empty.'},fields:[
+      text('title',80,true),
+      {name:'links',type:'array',minRows:1,maxRows:10,fields:[text('label',80,true),{...urlField,required:true} as Field]},
+    ]},
     {name:'logo',type:'select',options:logoOptions},revisionField,
     {name:'theme',type:'group',fields:[
       select('palette',['forest','clay','ink'],defaultTheme.palette),select('font',['editorial','humanist'],defaultTheme.font),select('density',densities,defaultTheme.density),
