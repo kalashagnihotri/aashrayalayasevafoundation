@@ -1,0 +1,5 @@
+.staff-workspace {border-block-end:1px solid var(--theme-elevation-150);padding-block:0.5rem 1.5rem;margin-block-end:1.5rem}
+.release-controls {display:flex;align-items:center;flex-wrap:wrap;gap:0.75rem}
+.release-controls button,.release-controls select {font:inherit;color:var(--theme-text);border:1px solid var(--theme-elevation-300);background:var(--theme-elevation-50);padding:0.5rem 0.75rem;border-radius:4px}
+.release-controls button:not(:disabled) {cursor:pointer}
+.release-controls button:disabled {opacity:0.58}
