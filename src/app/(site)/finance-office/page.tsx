@@ -12,7 +12,7 @@ export default async function Finance({searchParams}:{searchParams:Promise<Recor
  const gifts=(await pool.query('SELECT * FROM sandbox.gifts WHERE ($1::text IS NULL OR state=$1) ORDER BY created_at DESC LIMIT 200',[state])).rows
  const totals=(await pool.query("SELECT count(*) AS gifts,coalesce(sum(amount-refunded) FILTER(WHERE state='captured'),0) AS net FROM sandbox.gifts")).rows[0]
  const events=(await pool.query('SELECT kind, actor,created_at FROM sandbox.events ORDER BY created_at DESC LIMIT 20')).rows
- return <main className="office wrap"><a href="/admin">Administration</a><h1>Finance desk</h1><p>Local sandbox · {totals.gifts} orders · Net captured {money(totals.net)}</p><a href="/admin/collections/giving-policy">Manage giving availability</a>
+ return <main className="office wrap"><a href="/admin">Administration</a><h1>Finance desk</h1><p>Local sandbox · {totals.gifts} orders · Net captured {money(totals.net)}</p><div className="button-row"><a href="/admin/collections/giving-policy">Manage giving availability</a><a href={state ? "/api/sandbox/report?state="+state : "/api/sandbox/report"}>Export synthetic giving CSV</a></div>
  {query.outcome&&<p role="status">{query.outcome==='saved'?'Action recorded.':'The action could not be completed. Check the balance and current status.'}</p>}
  <form><label>Order status <select name="state" defaultValue={state??''}><option value="">All</option>{['pending','captured','failed'].map(s=><option key={s}>{s}</option>)}</select></label><button>Filter</button></form>
  {gifts.length===0&&<p>No matching orders. <a href="/donate">Explore test giving</a>.</p>}

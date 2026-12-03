@@ -1,3 +1,4 @@
+import { brandAssets } from '@/content/assets'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { getPayload, type TypedUser } from 'payload'
@@ -38,7 +39,7 @@ async function seed() {
       })
     }
     const site = await payload.findGlobal({slug:'website',overrideAccess:false,user})
-    if (!site.revision) await payload.updateGlobal({slug:'website',data:{navigation:defaultNavigation,footer:defaultFooter,theme:defaultTheme,logo:localImage('/images/emblem.webp'),revision:0},user,overrideAccess:false})
+    if (!site.revision) await payload.updateGlobal({slug:'website',data:{navigation:defaultNavigation,footer:defaultFooter,theme:defaultTheme,logo:localImage(brandAssets.horizontal),revision:0},user,overrideAccess:false})
     const policy = await payload.count({collection:'giving-policy',where:{scope:{equals:'Local sandbox'}},overrideAccess:true})
     if (!policy.totalDocs) await payload.create({collection:'giving-policy',data:{scope:'Local sandbox',oneTime:true,recurring:true},overrideAccess:true})
     await initFinance()

@@ -1,18 +1,47 @@
 # AASHRAYALAYA SEVA FOUNDATION
-## Website and management platform — implementation planning package
 
-**Version:** 1.0 • 3 December 2026  
-**Status:** Proposed implementation baseline; planning only. Nothing has been scaffolded or deployed.
+Local demonstration of the public website, Payload staff workspace, intake queues and domestic test giving. The public site describes the foundation’s purpose and uses labelled concept imagery from the owner-supplied asset pack.
 
-A complete, modular specification for a distinctive, accessible public website and a configuration-driven admin CMS. The foundation is newly registered in Mehre, Barsar, Hamirpur, Himachal Pradesh, India; its mission is free elder care through charity. The working logo was selected by the owner. Operational facilities, eligibility and fundraising permissions are not assumed.
+## Run locally
 
-### Start here
+On Linux, the project runner installs the pinned Node runtime locally if needed. It uses your installed npm. The bundled PostgreSQL 18.7 binaries are for this demo. The database and site listen on loopback.
 
-1. Copy this package into a temporary directory and review `docs/00-DECISIONS.md` and `docs/01-PROJECT-BRIEF.md`.
-2. Merge the supplied `AGENTS.md` with the existing project instructions. Do **not** overwrite locally edited instructions blindly. Keep the existing `.agents/skills/`, skill lockfiles and source files intact.
-3. Copy the `docs/` directory and `assets/brand/approved-logo-reference.webp` into the project (merge deliberately if those paths already exist). The logo is a reference board, not a production-ready transparent or vector asset.
-4. Approve the proposed design/architecture and the first implementation milestone. See `docs/15-IMPLEMENTATION-PLAN.md` and `docs/16-CODEX-WORKFLOW.md` for the exact handoff.
-5. Open Codex in the project root and use the short first-task prompt. Do not ask it to ingest every Markdown file at once.
+```sh
+./scripts/npm ci
+./scripts/npm run setup
+./scripts/npm run db
+```
+
+Keep that terminal open. In a second terminal from this folder:
+
+```sh
+./scripts/npm run seed
+./scripts/npm run dev
+```
+
+- Website at [127.0.0.1:3000](http://127.0.0.1:3000/)
+- Staff workspace at [127.0.0.1:3000/admin](http://127.0.0.1:3000/admin)
+- Test giving at [127.0.0.1:3000/donate](http://127.0.0.1:3000/donate)
+
+Sign in with `DEV_ADMIN_EMAIL` and the generated `DEV_ADMIN_PASSWORD` from your local `.env`. Open the file in your editor to copy the password. Setup creates it with restricted file permissions. The initial administrator and example staff are seeded from the terminal. Demo accounts for editing, publication, operations, finance and observation use the corresponding role name at `example.test` and the same generated demo password. Preserve your `.env` with its matching local database.
+
+The staff dashboard has links to content, publication, intake availability and finance. Use an operations account for individual cases, assignment and results. An administrator or publisher can release and restore website revisions. The giving policy controls only the local simulator. The donor flow accepts a predefined fictional identity and never prompts for payment credentials.
+
+## Verification and maintenance
+
+```sh
+./scripts/npm run typecheck
+./scripts/npm run lint
+./scripts/npm test
+./scripts/npm run build
+./scripts/npm run start
+```
+
+Stop the dev server before using `start` on the same port. With the site and database running, `./scripts/npm run qa` runs the Chromium checks, using Google Chrome at `/usr/bin/google-chrome`. It writes screenshots under `docs/screenshots/` and logs under `.local/qa/`. Automated tests use synthetic fixture records and isolated databases where needed.
+
+For a fresh external local PostgreSQL database, set the loopback connection in `.env`, run `./scripts/npm run migrate`, then `./scripts/npm run seed`. The default bundled development workflow uses Payload schema push. An initial migration is versioned under `src/migrations/` and verified on an empty database. Seed also initializes the local giving ledger. Do not run a fresh migration against an existing schema-push database. For an earlier local demo seeded before the new imagery, `./scripts/npm run assets:apply` updates the legacy illustration slots while preserving custom media and unpublished content.
+
+The web-ready asset copies and manifest are tracked. The original `aashrayalaya-assets/` source pack stays in your workspace. See [asset manifest](docs/19-ASSET-MANIFEST.md), [status](docs/18-STATUS.md) and [implementation report](docs/20-IMPLEMENTATION-REPORT.md).
 
 ### Document index (read on demand)
 
@@ -46,9 +75,3 @@ A complete, modular specification for a distinctive, accessible public website a
 ### Working technical recommendation
 
 Next.js App Router + TypeScript + Payload CMS + PostgreSQL, with custom public UI and targeted admin customization, object storage for media, server-rendered content, GSAP for purposeful motion and lazily loaded Three.js. See the alternatives and compatibility gate in [11-ARCHITECTURE](docs/11-ARCHITECTURE.md). No dependency version or hosting vendor has been approved. No production keys, database, legal approvals, or operating facility claims are present in this package.
-
-### Authority and evidence
-
-Owner-approved requirements outrank design skill preferences. `00-DECISIONS` defines confirmed versus proposed items; individual domain specs contain the implementation details. `13-SECURITY-COMPLIANCE` owns security and activation controls. `14-QUALITY-SEO-PERFORMANCE` owns testable quality thresholds. Research is in `02-RESEARCH`. Do not confuse a concept with a verified operational fact.
-
-Public upstream skill instructions and documentation were inspected where accessible; the exact installed local skill versions and every linked reference were not accessible from this chat. At the first relevant coding task, Codex must confirm the installed names/versions and consult only the relevant entrypoints. Web references were reviewed as text/documentation, not as an instrumented interactive visual audit. No website, code or runtime testing has been performed yet.

@@ -1,9 +1,10 @@
+import {localDemo} from '@/operations/storage'
 import {Pool, type PoolClient} from 'pg'
 import {readFile} from 'node:fs/promises'
 import path from 'node:path'
 const globals=globalThis as typeof globalThis & {foundationFinance?:Pool}
 export function financePool(){
- if(process.env.LOCAL_DEMO!=='true' || !['localhost','127.0.0.1','[::1]'].includes(new URL(process.env.DATABASE_URL!).hostname)) throw Error('Local simulator disabled')
+ if(!localDemo()) throw Error('Local simulator disabled')
  return globals.foundationFinance??=new Pool({connectionString:process.env.DATABASE_URL,max:5})
 }
 export async function initFinance(){

@@ -12,9 +12,10 @@ export function failure(error: unknown) {
 }
 export async function readBody(req: Request, allowForm = false) {
   const origin = req.headers.get('origin')
+  const expectedOrigin = new URL(process.env.APP_ORIGIN || req.url).origin
   const type = req.headers.get('content-type')?.split(';')[0].trim()
   const form = allowForm && type === 'application/x-www-form-urlencoded'
-  if ((origin && origin !== new URL(req.url).origin) || req.headers.get('sec-fetch-site') === 'cross-site' || (form && !origin)) throw new IntakeError(403, 'Open the form on this site to continue.')
+  if ((origin && origin !== expectedOrigin) || req.headers.get('sec-fetch-site') === 'cross-site' || (form && !origin)) throw new IntakeError(403, 'Open the form on this site to continue.')
   if (!form && type !== 'application/json') throw new IntakeError(415, 'This endpoint accepts the sample form format.')
   const max = 4096
   if (Number(req.headers.get('content-length')) > max) throw new IntakeError(413, 'The example is too large.')

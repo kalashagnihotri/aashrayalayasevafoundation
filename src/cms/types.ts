@@ -1,3 +1,4 @@
+import { illustrations } from '@/content/assets'
 export const sectionKinds = ['editorial', 'links', 'faq', 'gallery', 'shelter', 'pathways', 'care', 'notice', 'steps', 'stories'] as const
 export const densities = ['compact', 'normal', 'airy'] as const
 export type Density = typeof densities[number]
@@ -75,6 +76,7 @@ export const defaultNavigation = [
   { label: 'Get involved', href: '/get-involved' },
 ]
 export const bundledImages = [
+  ...illustrations.map(asset => asset.default.url),
   '/images/belonging.webp', '/images/hills.webp', '/images/companionship.webp',
   '/images/foundation.webp', '/images/emblem.webp',
 ]

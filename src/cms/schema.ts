@@ -1,3 +1,4 @@
+import { illustrations, logoOptions } from '@/content/assets'
 import { APIError, type CollectionConfig, type Field, type GlobalConfig, type PayloadRequest } from 'payload'
 import { adminOnly, canEdit, canReview, deny, guardStaffCreate, hasRole, roles } from './access'
 import { bundledImages, defaultFooter, defaultNavigation, defaultTheme, densities, sectionKinds } from './types'
@@ -11,7 +12,7 @@ const urlField: Field = { name: 'href', type: 'text', validate: (value:unknown) 
 const mediaFields = (): Field[] => [
   { name: 'asset', type: 'upload', relationTo: 'media', label: 'Media library image', admin: { description: 'A library image takes precedence over the bundled illustration.' } },
   {name:'focalX',type:'number',min:0,max:1,defaultValue:0.5},{name:'focalY',type:'number',min:0,max:1,defaultValue:0.5},
-  select('image', bundledImages), text('imageAlt', 240), text('imageCaption', 400),
+  {name:'image',type:'select',options:bundledImages.map(value => ({value,label:illustrations.find(a => a.default.url === value)?.slug.replaceAll('-', ' ') ?? value}))}, text('imageAlt', 240), text('imageCaption', 400),
 ]
 
 export async function logChange(req: PayloadRequest, action: string, resource: string, revisionKey?: string) {
@@ -33,7 +34,11 @@ export const Users: CollectionConfig = {
     create: adminOnly, update: adminOnly, delete: deny, unlock: adminOnly,
   },
   hooks: {
-    beforeChange: [({ req, operation, data }) => { if (operation === 'create') guardStaffCreate(req); return data }],
+    beforeChange: [({ req, operation, data }) => {
+      if (operation === 'create') guardStaffCreate(req)
+      if (process.env.LOCAL_DEMO === 'true' && data.email && !String(data.email).toLowerCase().endsWith('@example.test')) throw new APIError('Use a fictional @example.test staff address.',400)
+      return data
+    }],
     afterChange: [async ({ req, doc, operation }) => { await logChange(req, 'staff-' + operation, 'users/' + doc.id) }],
   },
   fields: [{ name: 'role', type: 'select', required: true, options: [...roles], defaultValue: 'observer' }],
@@ -107,7 +112,7 @@ export const Website: GlobalConfig = {
   fields:[
     {name:'navigation',type:'array',maxRows:16,required:true,defaultValue:defaultNavigation,fields:[text('label',80,true),{...urlField,required:true} as Field]},
     {name:'footer',type:'textarea',required:true,maxLength:600,defaultValue:defaultFooter},
-    select('logo',['/images/foundation.webp','/images/emblem.webp']),revisionField,
+    {name:'logo',type:'select',options:logoOptions},revisionField,
     {name:'theme',type:'group',fields:[
       select('palette',['forest','clay','ink'],defaultTheme.palette),select('font',['editorial','humanist'],defaultTheme.font),select('density',densities,defaultTheme.density),
       {name:'headingScale',type:'number',required:true,defaultValue:1,min:0.95,max:1.15},

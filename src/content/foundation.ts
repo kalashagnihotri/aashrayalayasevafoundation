@@ -1,4 +1,5 @@
 import type { PageData } from '@/cms/types'
+import { illustration } from './assets'
 
 export const foundationPages: PageData[] = [
   {
@@ -7,7 +8,7 @@ export const foundationPages: PageData[] = [
     title: 'A place to belong.',
     intro: 'In the Himalayan foothills, we envision a home where older people can find free care and good company.',
     description: 'Explore Aashrayalaya Seva Foundation’s vision for free elder care in Mehre, Barsar, Hamirpur, Himachal Pradesh.',
-    image: '/images/belonging.webp',
+    ...illustration('H01'),
     sections: [
       {
         kind: 'pathways',
@@ -24,7 +25,7 @@ export const foundationPages: PageData[] = [
         body: 'Seva means service freely given. For us, it begins with listening to an older person, learning what matters to them and making room for those things in the idea of home.',
         href: '/about',
         label: 'Our story',
-        image: '/images/companionship.webp',
+        ...illustration('H07-01'),
       },
       {
         kind: 'care',
@@ -45,7 +46,7 @@ export const foundationPages: PageData[] = [
         body: 'Home can mean a familiar view, a chair in the sun or someone who remembers how you take your tea. Those small comforts guide what we envision in Mehre.',
         href: '/life',
         label: 'Our vision for daily life',
-        image: '/images/hills.webp',
+        ...illustration('H05'),
       },
       {
         kind: 'notice',
@@ -70,7 +71,7 @@ export const foundationPages: PageData[] = [
     eyebrow: 'Our story',
     title: 'A home built on the spirit of seva.',
     intro: 'Aashrayalaya Seva Foundation is being established in Mehre, Barsar, in the Hamirpur district of Himachal Pradesh. Our purpose is to make dignified elder care possible without charging residents.',
-    image: '/images/companionship.webp',
+    ...illustration('H01-ALT1'),
     sections: [
       {
         kind: 'editorial',
@@ -90,6 +91,7 @@ export const foundationPages: PageData[] = [
   },
   {
     path: '/mission',
+    ...illustration('H01-ALT3'),
     eyebrow: 'Our mission',
     title: 'Free care, with room for choice.',
     intro: 'We envision a home where an older person can feel safe, enjoy company and keep a say in their own life. Charity makes that commitment to free care possible.',
@@ -170,7 +172,7 @@ export const foundationPages: PageData[] = [
     eyebrow: 'Life at Aashrayalaya',
     title: 'Life, in good company.',
     intro: 'We imagine a home where there is time for conversation over tea, a familiar celebration and an afternoon spent as you please.',
-    image: '/images/companionship.webp',
+    ...illustration('H07-01'),
     sections: [
       {
         kind: 'editorial',
@@ -198,19 +200,19 @@ export const foundationPages: PageData[] = [
         kind: 'gallery',
         title: 'Belonging',
         body: 'Concept illustration exploring the warmth of a home in the foothills.',
-        image: '/images/belonging.webp',
+        ...illustration('H01-W'),
       },
       {
         kind: 'gallery',
         title: 'Companionship',
         body: 'Concept illustration inspired by the simple pleasure of spending time together.',
-        image: '/images/companionship.webp',
+        ...illustration('H07-02'),
       },
       {
         kind: 'gallery',
         title: 'The foothills',
         body: 'Landscape concept inspired by the hills of Himachal Pradesh.',
-        image: '/images/hills.webp',
+        ...illustration('H02'),
       },
     ],
   },

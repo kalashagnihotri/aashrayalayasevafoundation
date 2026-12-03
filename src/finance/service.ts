@@ -1,3 +1,4 @@
+import {localDemo} from '@/operations/storage'
 import {createHash,createHmac,randomUUID,timingSafeEqual} from 'node:crypto'
 import {getPayload} from 'payload'
 import config from '@payload-config'
@@ -12,7 +13,7 @@ const secret=()=>{if(!process.env.DEMO_WEBHOOK_SECRET)throw Error('Missing simul
 export const sign=(data:string)=>createHmac('sha256',secret()).update(data).digest('hex')
 export const validSignature=(body:string,signature:string)=>/^[0-9a-f]{64}$/.test(signature)&&timingSafeEqual(Buffer.from(sign(body),'hex'),Buffer.from(signature,'hex'))
 export async function policy(){
- if(process.env.LOCAL_DEMO!=='true')return {oneTime:false,recurring:false}
+ if(!localDemo())return {oneTime:false,recurring:false}
  const payload=await getPayload({config})
  const p=await payload.find({collection:'giving-policy',limit:1,depth:0,overrideAccess:true})
  return {oneTime:p.docs[0]?.oneTime===true,recurring:p.docs[0]?.recurring===true}
@@ -32,7 +33,7 @@ export async function order(input:unknown){
  })
 }
 export async function owned(c:PoolClient,id:string,token:string){
- const g=(await c.query('SELECT * FROM sandbox.gifts WHERE id=$1 AND access_hash=$2 FOR UPDATE',[z.uuid().parse(id),hash(token)])).rows[0]
+ const g=(await c.query("SELECT * FROM sandbox.gifts WHERE id=$1 AND access_hash=$2 AND created_at >= now() - interval '1 hour' FOR UPDATE",[z.uuid().parse(id),hash(token)])).rows[0]
  if(!g)throw Error('Unknown demo gift')
  return g
 }

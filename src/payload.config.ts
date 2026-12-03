@@ -19,8 +19,8 @@ export default buildConfig({
   graphQL:{ disable:true }, upload:{limits:{fileSize:8 * 1024 * 1024},abortOnLimit:true},
   db: postgresAdapter({pool:{connectionString:databaseURL},push:process.env.LOCAL_DEMO === 'true',migrationDir:path.resolve('src/migrations')}),
   admin: {
-    user:'users', importMap:{baseDir:path.resolve('src'),importMapFile:path.resolve('src/app/(payload)/admin/importMap.js')},
-    components:{beforeDashboard:['/cms/Dashboard']},
+    user:'users', avatar:'default', importMap:{baseDir:path.resolve('src'),importMapFile:path.resolve('src/app/(payload)/admin/importMap.js')},
+    components:{views:{dashboard:{Component:'/cms/Dashboard'}}},
     livePreview:{breakpoints:[{name:'phone',label:'Phone',width:390,height:844},{name:'tablet',label:'Tablet',width:768,height:1024},{name:'desktop',label:'Desktop',width:1440,height:900}]},
     meta:{titleSuffix:' · Aashrayalaya staff'},
   },

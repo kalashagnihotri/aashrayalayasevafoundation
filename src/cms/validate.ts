@@ -1,3 +1,4 @@
+import { illustrationByUrl, logoOptions } from '@/content/assets'
 import {
   bundledImages, defaultTheme, densities, sectionKinds,
   type PageData, type SectionData, type SiteData, type Theme,
@@ -101,7 +102,8 @@ function imageData(source: Obj, preview: boolean, snapshot: boolean) {
   if (!bundledImages.includes(image) && !(snapshot && /^\/api\/media\/file\/[a-f\d-]{36}\.webp$/.test(image))) {
     throw new ContentError('Choose a listed image or a media library asset.')
   }
-  return { ...crop(source), image, imageAlt: optional(source.imageAlt, 'image description', 240), imageCaption: optional(source.imageCaption, 'caption', 440) }
+  const concept = illustrationByUrl.get(image)
+  return { ...crop(source), image, imageAlt: optional(source.imageAlt, 'image description', 240) ?? concept?.alt, imageCaption: optional(source.imageCaption, 'caption', 440) }
 }
 
 function videoData(source:Obj, preview:boolean, snapshot:boolean) {
@@ -179,7 +181,7 @@ export function cleanSite(pageInputs: unknown[], settings: unknown, preview = fa
     if (url?.startsWith('/') && !paths.has(url)) throw new ContentError(`The link to ${url} needs a matching page.`)
   }
   const logo = cfg.logo ? words(cfg.logo, 'logo', 160) : undefined
-  if (logo && !['/images/foundation.webp','/images/emblem.webp'].includes(logo)) throw new ContentError('Choose an approved logo.')
+  if (logo && !logoOptions.some(option => option.value === logo)) throw new ContentError('Choose an approved logo.')
   return { pages, theme: validateTheme(cfg.theme ?? defaultTheme), navigation, footer: words(cfg.footer, 'footer', 600), logo }
 }
 export function referencedFiles(site: SiteData) {

@@ -2,7 +2,12 @@ import { sql, type PostgresAdapter } from '@payloadcms/db-postgres'
 import type { Payload, PayloadRequest } from 'payload'
 import { IntakeError, isObject, kinds, modes, type Kind } from './model'
 
-export const localDemo = () => process.env.LOCAL_DEMO === 'true'
+const loopback = new Set(['localhost','127.0.0.1','[::1]'])
+export function localDemo() {
+  if (process.env.LOCAL_DEMO !== 'true') return false
+  try { return loopback.has(new URL(process.env.APP_ORIGIN || '').hostname) && loopback.has(new URL(process.env.DATABASE_URL || '').hostname) }
+  catch { return false }
+}
 export function roleOf(user: unknown) {
   return isObject(user) && typeof user.role === 'string' ? user.role : ''
 }

@@ -1,5 +1,10 @@
 # Implementation checkpoint
 
-3 December 2026. The owner authorized all local milestones. Original planning package and logo preserved in Git. Runtime compatibility and modules in progress. Real personal data, live giving and deployment remain closed.
+4 December 2026. The owner authorized M1–M9 for local development and synthetic testing. The original planning package, selected logo and installed skills remain in Git. See the dated decision register for the authorization and open launch gates.
 
-Antigravity 1.5.23 authenticated Gemini 4 Hydrogen and passed a noninteractive test. QA-01 assigned an isolated, read-only acceptance review. CMS-03, OPS-05 and CONTENT-04 use independent branches.
+The public demo and role-scoped staff workspace are integrated with a loopback PostgreSQL database. Release 2 uses the supplied asset pack in the homepage and other editorial imagery. The CMS, five intake queues, audit history, Shelter scene and domestic giving simulator are implemented. Owner visual review and approval of actual facility details, real intake and payments remain pending.
+
+## Delegation
+
+- Antigravity 1.5.23 authenticated Gemini 4 Hydrogen and passed a noninteractive check. QA-01 reviewed the intake, payments and accessibility acceptance criteria in an isolated worktree. The test matrix informed the final verification.
+- CMS-03, OPS-05 and CONTENT-04 delivered independent changes in isolated Git worktrees. QA-08 supplied browser checks and financial tests. Integrated changes were reviewed and exercised on the local stack.

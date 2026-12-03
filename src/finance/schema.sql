@@ -16,3 +16,7 @@ CREATE TABLE IF NOT EXISTS sandbox.provider (
  gift uuid PRIMARY KEY REFERENCES sandbox.gifts(id), amount integer NOT NULL,
  currency text NOT NULL DEFAULT 'INR', state text NOT NULL DEFAULT 'pending', refunded integer NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS sandbox.exports (
+ id uuid PRIMARY KEY, actor text NOT NULL, filter text NOT NULL,
+ row_count integer NOT NULL, created_at timestamptz NOT NULL DEFAULT now()
+);

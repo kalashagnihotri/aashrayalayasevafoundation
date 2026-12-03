@@ -17,9 +17,9 @@
 | C09 | Admin scope: website CMS plus public applications, bookings, donation records and enquiries. No clinical/resident management system. |
 | C10 | Visual identity blends Himalayan nature, Indian cultural/spiritual influences and inclusion. User wants extraordinary but restrained, responsive UI and meaningful GSAP/Three.js. |
 | C11 | Selected working logo: `../assets/brand/approved-logo-reference.webp` (forest-green A, house/mountains, leafy gold branch, supporting hand, full wordmark). No other logo is approved. |
-| C12 | ChatGPT handles planning/research; Codex handles implementation. User reports skill installation complete. Keep context use efficient. No application work until plan approval. |
+| C12 | ChatGPT handles planning/research; Codex handles implementation. User reports skill installation complete. Keep context use efficient. The dated authorization below records the approved scope. |
 
-## Proposed implementation decisions (approve before corresponding milestone)
+## Implementation baseline and production review
 
 | ID | Recommendation | Why / impact |
 |---|---|---|
@@ -85,3 +85,11 @@ The local implementation authorization below supersedes the planning gates for M
 ## Local implementation authorization · 3 December 2026
 
 The owner approved M1–M9 for local development and synthetic testing. Use the proposed stack and creative direction. Owner visual sign-off, legal approval, real intake, live giving and production release remain pending.
+
+
+### Local technical and design decisions · 4 December 2026
+
+- Retain Next.js App Router, Payload and PostgreSQL. The demo pins Node 24.23.0, Next.js 16.5.0, Payload 3.94.2 and uses bundled PostgreSQL 18.7 on loopback.
+- Use the owner-supplied horizontal lockup and portrait opening. The landscape comparison remains in the review evidence. Portrait placement keeps the visitor’s next step near the mission and retains a view of the foothills.
+- Use the supplied Shelter study as the still image. Eligible desktop browsers can render a procedural doorway and four green ridgelines tied to native scroll.
+- Run payment and notification adapters in the local simulator. External provider test keys, verified delivery channels, real data and production activation remain separate decisions.
