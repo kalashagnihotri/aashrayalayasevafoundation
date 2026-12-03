@@ -97,3 +97,7 @@ The owner approved M1–M9 for local development and synthetic testing. Use the 
 ### Storyboard follow-through · 4 December 2026
 
 The local design uses the planned chapter order and two foreground editorial reveals. The Shelter uses a scroll-scrubbed timeline within its chapter. Mobile and reduced-motion visitors receive the reading layout and still art. The CMS supports approved motion, crop, hero and footer options. The approved logo and supplied illustration pack remain the visual source. Owner sign-off on the design and motion is pending.
+
+### Homepage visual review gate · 4 December 2026
+
+The owner paused feature development and requested two local homepage concepts for visual approval. Threshold and Courtyard remain review routes. Continue visual work across the public site only after the owner selects a direction. The current homepage continues to use published CMS release 4.

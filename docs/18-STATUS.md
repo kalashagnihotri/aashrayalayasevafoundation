@@ -16,3 +16,9 @@ The optimized build serves the website on http://127.0.0.1:3000 and staff worksp
 ## Editorial design and motion pass
 
 Read the complete planning set and implemented the remaining homepage storyboard and design-system controls. Local release 4 includes the offset life gallery, admissions guide, participation, transparency and closing chapters. The Shelter follows the three scroll beats. The persistent motion option and missing-WebGL fallback were verified. The optimized build, 18 automated tests and 100 browser checks passed. See [the storyboard report and evidence](20-IMPLEMENTATION-REPORT.md#storyboard-implementation--4-december-2026).
+
+## Homepage visual review
+
+- Captured the current homepage directly from revision 4 at desktop and mobile widths. Threshold and Courtyard are separate, local-demo-only previews. The existing public pages, CMS and intake systems remain in service.
+- DR-A1 and DR-A2 used the Antigravity CLI with Gemini 4 Hydrogen for independent critiques of the baseline and both concepts. Findings informed the mobile chapter menu, caption placement and link hierarchy. DR-B1 reviewed accessibility and fallback behaviour from the isolated preview source and browser evidence.
+- Browser captures, responsive and motion checks, artwork briefs and preview links are in [the homepage visual review](design-review/README.md). Awaiting owner selection before extending a design.
