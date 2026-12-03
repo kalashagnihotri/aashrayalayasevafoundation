@@ -22,3 +22,12 @@ The website runs at [127.0.0.1:3000](http://127.0.0.1:3000/) and the staff works
 - The local media store is exercised with Payload. S3-compatible configuration is available for a separately approved storage environment. A production bucket, backups and restore procedure remain to be verified.
 - Before production, the foundation must validate legal and contact information, services, eligibility, consent, retention, financial terms, infrastructure and MFA. No claim of WCAG conformance or real-user Core Web Vitals follows from the browser scans.
 - Editor previews reflect unsaved page copy, sections and styles. A newly selected library upload resolves in preview after the working copy is saved. Native admin list and edit interfaces come from Payload.
+
+## Verification results
+
+- TypeScript, ESLint and the optimized Next.js build passed. The database suite passed 18 checks, including the first migration, concurrent intake retries, transaction rollback, private permissions, CMS publish and restore, payment replay, refund limits and recurring cancellation.
+- Chromium passed 98 checks through the optimized build. It exercised all public pages, internal navigation, the keyboard skip link and disclosure, one successful synthetic admission with staff access, one successful test gift and private receipt, editor-only live preview, authorized finance export and WebGL with a still fallback. The automated axe scans found zero violations on the tested home, admissions, giving, staff login and staff dashboard views. Native admin record views and assistive technologies still require broader manual assessment.
+- The final cold mobile lab comparison used Chrome 157, a 390 × 844 viewport, device pixel ratio 2, 4× CPU slowdown, 100 ms latency and 200,000 bytes/s download. Across three runs, median LCP was 2.27 seconds and observed CLS was 0.016. The initial measured transfer was 483 KiB including 151 KiB of JavaScript, 92 KiB of fonts and the 68 KiB portrait. Field data, INP and real-device animation profiling are pending.
+- The package audit reports five moderate entries in the Payload PostgreSQL migration tooling dependency chain, with zero high or critical entries. Review the migration tooling update before any release.
+
+See [screenshots and browser results](screenshots/README.md).

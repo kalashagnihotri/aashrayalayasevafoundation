@@ -8,3 +8,7 @@ The public demo and role-scoped staff workspace are integrated with a loopback P
 
 - Antigravity 1.5.23 authenticated Gemini 4 Hydrogen and passed a noninteractive check. QA-01 reviewed the intake, payments and accessibility acceptance criteria in an isolated worktree. The test matrix informed the final verification.
 - CMS-03, OPS-05 and CONTENT-04 delivered independent changes in isolated Git worktrees. QA-08 supplied browser checks and financial tests. Integrated changes were reviewed and exercised on the local stack.
+
+## Verified local demonstration
+
+The optimized build serves the website on http://127.0.0.1:3000 and staff workspace on http://127.0.0.1:3000/admin. Type checks, lint, 18 automated tests and 98 Chromium checks passed. Screenshots, lab timings and remaining release work are recorded in [the implementation report](20-IMPLEMENTATION-REPORT.md).
