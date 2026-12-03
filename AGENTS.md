@@ -2,7 +2,7 @@
 
 ## Current phase
 
-PLANNING ONLY until the owner approves a named milestone. No scaffolding, source edits, dependency installs, deployment, payments or real data collection without approval for the relevant task. Start with `docs/00-DECISIONS.md` and `docs/18-STATUS.md`. Preserve existing instructions and local skills when merging this file.
+The owner authorized M1–M9 local implementation and synthetic testing on 3 December 2026. Production deployment, live payments and real personal data require separate authorization.
 
 ## Non-negotiables
 

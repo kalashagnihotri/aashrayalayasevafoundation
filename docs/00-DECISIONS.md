@@ -80,4 +80,8 @@ Administrative feature changes are authenticated, capability-scoped, audited, an
 - G5: motion prototype meets budgets and is accepted; fallback remains default if not.
 - G6: release audit and operational owner sign-off; legal gates control each feature individually.
 
-All proposed decisions are recommendations from the planning exercise; user has not yet approved the full implementation baseline. No legal or technical compatibility certification is implied.
+The local implementation authorization below supersedes the planning gates for M1–M9. No legal or technical compatibility certification is implied.
+
+## Local implementation authorization · 3 December 2026
+
+The owner approved M1–M9 for local development and synthetic testing. Use the proposed stack and creative direction. Owner visual sign-off, legal approval, real intake, live giving and production release remain pending.
