@@ -28,29 +28,6 @@ export function stageJourney(root: HTMLDivElement) {
         .fromTo('.journey-opening-next', { y: 42, opacity: 0, clipPath: 'inset(79% -5% -10% -5%)' }, { y: 0, opacity: 1, clipPath: 'inset(-12% -5% -10% -5%)', duration: .34 }, .42)
         .to('.journey-opening-next', { y: -7, duration: .24 }, .76)
 
-      gsap.fromTo('.journey-flower-petal', {
-        svgOrigin: '240 238',
-        rotation: (index: number) => index % 2 ? 34 : -34,
-        scale: .38,
-        opacity: .36,
-      }, {
-        rotation: 0,
-        scale: 1,
-        opacity: 1,
-        duration: .65,
-        stagger: .042,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: '.journey-purpose-art', start: 'top 80%', once: true },
-      })
-
-      const drift = compact ? 5 : 8
-      gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.journey-shelter', start: 'top bottom', end: 'bottom top', scrub: true },
-      })
-        .fromTo('.journey-ridge', { yPercent: -drift }, { yPercent: drift }, 0)
-        .fromTo('.journey-shelter-contours', { yPercent: 12 }, { yPercent: -12 }, 0)
-
       const paths = root.querySelectorAll<SVGPathElement>('.journey-invitation-contours path')
       const lengths = Array.from(paths, path => path.getTotalLength())
       const lengthAt = (index: number) => lengths[index]

@@ -32,3 +32,7 @@ MOTION-02 used Antigravity for the bounded progress component. MOTION-03 reviewe
 ### Through the Door motion refinement
 
 VARIETY-01 used Antigravity to review the original rendered frames and timeline. The preview now uses a pinned opening, a one-time bloom, layered landscape parallax, a gallery driven by direct selection and a contour line drawing. The updated browser checks, frames and screen recording are linked in [the motion review](motion-review/README.md).
+
+### Advanced motion atlas
+
+Copied the supplied atlas and installed the official `gsap-plugins` skill locally. The local lab and integrated Journey preview now exercise a botanical rift, a symbolic Three.js threshold crossing, selectable care illustrations and an evolving photo collage with reversible detail expansion. ATLAS-01 contributed ridge geometry through Antigravity. ATLAS-02 reviewed rendered intermediate states. See [the atlas review](atlas-review/README.md) for the demo references, before and after captures, verification and remaining image needs.

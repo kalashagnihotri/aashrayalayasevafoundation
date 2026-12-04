@@ -21,7 +21,7 @@ Read only task-relevant documents and changed files. Usually one primary skill p
 | Public art direction | frontend-design; docs/03, 05; taste skill only as alternative |
 | Design review | impeccable; docs/03, 14 |
 | Admin UI | ui-ux-pro-max; shadcn when relevant; docs/09 |
-| GSAP | gsap-core or gsap-timeline or gsap-scrolltrigger; gsap-react if needed; docs/07 |
+| GSAP | gsap-core, gsap-timeline or gsap-scrolltrigger; gsap-plugins for FLIP, SplitText and SVG; gsap-react if needed; docs/07 and the motion atlas |
 | Scroll story / 3D | cinematic-scroll-storytelling or threejs; build-threejs-scroll-worlds only if approved multi-scene need; docs/07 |
 | Motion review | review-animations / remove-animations, explicit at checkpoints |
 | React / bundle | vercel-react-best-practices; docs/11, 14 |

@@ -109,3 +109,7 @@ The owner requested stronger native-scroll storytelling and removal of the exter
 ### Through the Door motion variation
 
 The owner approved the preview's visual direction and requested more differentiated movement. Arrival retains the pinned portrait transition. Purpose blooms once on entry, Shelter uses layered parallax in the normal page flow, the gallery moves with selection, and the invitation draws its contours once.
+
+### Advanced motion atlas and symbolic Shelter walkthrough
+
+The owner requested the atlas experiments and explicitly asked to prototype a spatial walkthrough. The local motion lab tests a botanical rift, perspective doorway crossing, and scroll-transformed photo composition in isolation. Through the Door uses the same scenes for owner review. The 3D doorway and valley are symbolic concept imagery. Release 4 still controls the published local homepage and its photo-based Shelter.

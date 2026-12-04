@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { StoryProgress } from './StoryProgress'
+import { MotionPermission } from './motion-permission'
 
 export function JourneyMotion({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
@@ -43,11 +44,11 @@ export function JourneyMotion({ children }: { children: React.ReactNode }) {
   }, [paused])
 
   const Icon = paused ? Play : Pause
-  return <div ref={root} className="concept journey">
+  return <MotionPermission.Provider value={available && !paused}><div ref={root} className="concept journey" data-motion-profile="standard">
       {available && !paused && <StoryProgress />}
       {children}
       {available && <button className="journey-motion-toggle" type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}>
         <Icon size={16} aria-hidden="true" /> Still view
       </button>}
-  </div>
+  </div></MotionPermission.Provider>
 }

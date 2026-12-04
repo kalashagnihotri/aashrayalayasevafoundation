@@ -1,5 +1,7 @@
 # Through the Door
 
+The later [atlas review](../atlas-review/README.md) contains the current homepage preview and motion lab. The captures here document the earlier photographic variation pass.
+
 [Open the local homepage preview](http://127.0.0.1:3000/design/journey). Scroll forwards and backwards to control the opening portrait. On mobile, use **Still view** beside the location before entering the story. On desktop, the control remains available while reading.
 
 [Watch the Chromium walkthrough](scroll-walkthrough.mp4).
