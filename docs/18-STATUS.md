@@ -28,3 +28,7 @@ Read the complete planning set and implemented the remaining homepage storyboard
 Through the Door at `/design/journey` uses native-scroll chapters, a moving portrait aperture, unfolding petals, an image-only Shelter chapter and a touch/keyboard collage. Removed the exterior rendering implementations from the public site and preview routes. The active CMS release still provides the current homepage content and approved image.
 
 MOTION-02 used Antigravity for the bounded progress component. MOTION-03 reviewed rendered desktop and mobile chapter frames. [The photographic motion review](motion-review/README.md) contains the preview, captures and verification.
+
+### Through the Door motion refinement
+
+VARIETY-01 used Antigravity to review the original rendered frames and timeline. The preview now uses a pinned opening, a one-time bloom, layered landscape parallax, a gallery driven by direct selection and a contour line drawing. The updated browser checks, frames and screen recording are linked in [the motion review](motion-review/README.md).

@@ -109,9 +109,9 @@ export function Journey() {
           <div><p>Familiar routines, fresh air and time for conversations that unfold at their own pace.</p><Action href="/life">Life at Aashrayalaya</Action></div>
         </div>
         <Collage>
-          <div className="journey-plate" data-plate="0"><Photo file={images.tea} sizes="590px" /></div>
-          <div className="journey-plate" data-plate="1"><Photo file={images.garden} sizes="404px" /></div>
-          <div className="journey-plate" data-plate="2"><Photo file={images.veranda} sizes="311px" /></div>
+          <Photo file={images.tea} sizes="590px" />
+          <Photo file={images.garden} sizes="404px" />
+          <Photo file={images.veranda} sizes="311px" />
         </Collage>
       </section>
 

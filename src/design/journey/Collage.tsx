@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { Children, useEffect, useRef, useState } from 'react'
 
 const captions = [
   { title: 'A conversation over tea', body: 'There is time to listen and be heard.' },
@@ -11,6 +11,7 @@ const captions = [
 export function Collage({ children }: { children: React.ReactNode }) {
   const collage = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState(0)
+  const [interacted, setInteracted] = useState(false)
 
   useEffect(() => {
     const root = collage.current
@@ -26,6 +27,7 @@ export function Collage({ children }: { children: React.ReactNode }) {
   }, [])
 
   function select(index: number) {
+    setInteracted(true)
     setSelected(index)
     const root = collage.current
     if (!root || window.matchMedia('(min-width: 741px)').matches) return
@@ -33,12 +35,19 @@ export function Collage({ children }: { children: React.ReactNode }) {
     if (plate) root.scrollTo({ left: plate.offsetLeft, behavior: 'instant' })
   }
 
-  return <div className="journey-collage" data-selection={selected}>
-    <div className="journey-plates" ref={collage} aria-label="Concept images of daily life" role="group" tabIndex={0}>{children}</div>
+  return <div className="journey-collage" data-selection={selected} data-interacted={interacted}>
+    <div className="journey-plates" ref={collage} aria-label="Concept images of daily life" role="group" tabIndex={0}>
+      {Children.map(children, (photo, index) => <div className="journey-plate" data-plate={index} data-selected={selected === index}>
+        {photo}
+        <button className="journey-plate-button" type="button" onClick={() => select(index)}
+          aria-label={captions[index].title} aria-pressed={selected === index} />
+      </div>)}
+    </div>
     <div className="journey-collage-controls">
       <label>
         <span>Explore daily life</span>
-        <small>Swipe the images or use the slider.</small>
+        <small className="journey-collage-touch">Swipe the images or use the slider.</small>
+        <small className="journey-collage-click">Select an image or use the slider.</small>
         <input type="range" min={0} max={2} step={1} value={selected}
           onChange={event => select(Number(event.currentTarget.value))}
           aria-valuetext={captions[selected].title} />

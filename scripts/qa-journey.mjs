@@ -21,6 +21,13 @@ async function advance(page, chapter, fraction) {
   }, fraction)
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 }
+async function passThrough(page, chapter, fraction) {
+  await page.locator(`.journey-${chapter}`).evaluate((el, fraction) => {
+    const entrance = scrollY + el.getBoundingClientRect().top - innerHeight
+    scrollTo(0, entrance + (el.offsetHeight + innerHeight) * fraction)
+  }, fraction)
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+}
 async function accessible(page) {
   await page.addScriptTag({content: axe.source})
   const issues = await page.evaluate(async () => (await window.axe.run({
@@ -64,13 +71,26 @@ try {
       await advance(page, 'arrival', .04)
       assert.equal(await page.locator('.journey-opening-title').evaluate(el => +getComputedStyle(el).opacity), 1)
 
-      await advance(page, 'purpose', .29)
+      const petals = page.locator('.journey-flower-petal')
+      assert.ok(await petals.last().evaluate(el => Number(getComputedStyle(el).opacity)) < 1)
+      await page.locator('.journey-purpose-art').scrollIntoViewIfNeeded()
       await shot(page, `seva-opening-${width}`)
-      await advance(page, 'purpose', .86)
-      assert.equal(await page.locator('.journey-purpose-next').evaluate(el => +getComputedStyle(el).opacity), 1)
+      await page.waitForFunction(() => [...document.querySelectorAll('.journey-flower-petal')]
+        .every(petal => getComputedStyle(petal).opacity === '1'))
       await shot(page, `seva-open-${width}`)
-      await advance(page, 'shelter', .83)
-      assert.equal(await page.locator('.journey-shelter-last').evaluate(el => +getComputedStyle(el).opacity), 1)
+      await advance(page, 'arrival', .04)
+      assert.equal(await petals.last().evaluate(el => getComputedStyle(el).opacity), '1')
+
+      const ridge = page.locator('.journey-ridge')
+      const contours = page.locator('.journey-shelter-contours')
+      const verticalOffset = el => new DOMMatrix(getComputedStyle(el).transform).m42
+      await passThrough(page, 'shelter', .27)
+      const ridgeStart = await ridge.evaluate(verticalOffset)
+      const contoursStart = await contours.evaluate(verticalOffset)
+      await passThrough(page, 'shelter', .52)
+      assert.ok(await ridge.evaluate(verticalOffset) > ridgeStart)
+      assert.ok(await contours.evaluate(verticalOffset) < contoursStart)
+      assert.equal(await page.locator('.journey-shelter-stage').evaluate(el => getComputedStyle(el).position), 'relative')
       await shot(page, `foothills-${width}`)
 
       const selection = page.getByRole('slider', {name:/Explore daily life/})
@@ -87,12 +107,29 @@ try {
         await menu.press('Enter')
         await page.keyboard.press('Escape')
         assert.equal(await page.locator('.concept-menu[open]').count(),0)
+      } else {
+        const garden = page.getByRole('button', { name: 'An afternoon in the garden' })
+        await garden.click()
+        assert.equal(await garden.getAttribute('aria-pressed'), 'true')
+        assert.equal(await selection.getAttribute('aria-valuetext'), 'An afternoon in the garden')
+        await page.locator('.journey-plate[data-plate="1"]').evaluate(async plate => {
+          await Promise.all(plate.getAnimations().map(animation => animation.finished))
+        })
+        assert.notEqual(await garden.evaluate(el => getComputedStyle(el.parentElement).transform), 'none')
       }
       await page.locator('.journey-life').evaluate(el => {
         const top = scrollY + el.getBoundingClientRect().top
         scrollTo(0, top + parseFloat(getComputedStyle(el).paddingTop) - 28)
       })
       await shot(page, `collage-${width}`)
+      const lastLine = page.locator('.journey-invitation-contours path').last()
+      assert.ok(await lastLine.evaluate(el => parseFloat(getComputedStyle(el).strokeDashoffset)) > 0)
+      await passThrough(page, 'invitation', .45)
+      await page.waitForFunction(() => {
+        const path = document.querySelector('.journey-invitation-contours path:last-child')
+        return parseFloat(getComputedStyle(path).strokeDashoffset) === 0
+      })
+      await shot(page, `invitation-${width}`)
       await page.getByRole('button', { name: 'Still view' }).click()
       assert.equal(await page.locator('.journey[data-motion="on"]').count(), 0)
       assert.equal(await page.locator('.journey-progress').count(), 0)
@@ -116,7 +153,7 @@ try {
     await shot(page,`still-full-${width}`,true)
     await page.close()
   }
-  console.log('Scrub, reverse, touch gallery position, keyboard, still image mode and axe checks passed.')
+  console.log('Reversible opening, one-time bloom and contour drawing, parallax, gallery input, still view and axe checks passed.')
 } finally {
   await browser.close()
 }

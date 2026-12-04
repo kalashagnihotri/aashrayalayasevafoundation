@@ -7,8 +7,7 @@ export function stageJourney(root: HTMLDivElement) {
   root.dataset.motion = 'on'
   const context = gsap.context(() => {
     const arrival = root.querySelector<HTMLElement>('.journey-arrival')
-    const purpose = root.querySelector<HTMLElement>('.journey-purpose')
-    if (!arrival || !purpose) return
+    if (!arrival) return
 
     const media = gsap.matchMedia()
     media.add({ compact: '(max-width: 740px)', wide: '(min-width: 741px)' }, ({ conditions }) => {
@@ -29,42 +28,39 @@ export function stageJourney(root: HTMLDivElement) {
         .fromTo('.journey-opening-next', { y: 42, opacity: 0, clipPath: 'inset(79% -5% -10% -5%)' }, { y: 0, opacity: 1, clipPath: 'inset(-12% -5% -10% -5%)', duration: .34 }, .42)
         .to('.journey-opening-next', { y: -7, duration: .24 }, .76)
 
-      const care = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: purpose, start: 'top top', end: 'bottom bottom', scrub: true },
+      gsap.fromTo('.journey-flower-petal', {
+        svgOrigin: '240 238',
+        rotation: (index: number) => index % 2 ? 34 : -34,
+        scale: .38,
+        opacity: .36,
+      }, {
+        rotation: 0,
+        scale: 1,
+        opacity: 1,
+        duration: .65,
+        stagger: .042,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.journey-purpose-art', start: 'top 80%', once: true },
       })
-      care
-        .fromTo('.journey-flower-petal', { rotation: -58, scale: .3, transformOrigin: '50% 84%' }, { rotation: 0, scale: 1, stagger: .035, duration: .46 }, .02)
-        .fromTo('.journey-purpose-photo', { clipPath: 'inset(38% 22% 38% 22% round 42%)', scale: .9 }, { clipPath: 'inset(0% 0% 0% 0% round 49% 49% 0% 0%)', scale: 1, duration: .42 }, .07)
-        .to('.journey-purpose-first', { yPercent: -36, opacity: 0, duration: .28 }, .33)
-        .fromTo('.journey-purpose-next', { y: 52, opacity: 0, clipPath: 'inset(78% -4% -12% -4%)' }, { y: 0, opacity: 1, clipPath: 'inset(-12% -4% -12% -4%)', duration: .25 }, .53)
-        .to('.journey-flower', { rotation: compact ? 13 : 26, scale: 1.06, duration: .55 }, .45)
 
-      const shelter = root.querySelector('.journey-shelter')
-      if (shelter) {
-        gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: shelter, start: 'top top', end: 'bottom bottom', scrub: true },
-        })
-          .fromTo('.journey-shelter-view', { clipPath: 'inset(7% 5% 7% 5% round 38% 38% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0% round 0% 0% 0% 0%)', duration: .58 }, 0)
-          .to('.journey-ridge', { scale: compact ? 1.15 : 1.24, xPercent: compact ? -2 : -4, duration: 1 }, 0)
-          .to('.journey-shelter-contours', { xPercent: -16, yPercent: 21, opacity: .08, duration: 1 }, 0)
-          .to('.journey-shelter-intro', { y: -45, opacity: 0, duration: .33 }, .25)
-          .fromTo('.journey-shelter-last', { y: 45, opacity: 0, clipPath: 'inset(76% -5% -12% -5%)' }, { y: 0, opacity: 1, clipPath: 'inset(-12% -5% -12% -5%)', duration: .27 }, .49)
-      }
+      const drift = compact ? 5 : 8
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '.journey-shelter', start: 'top bottom', end: 'bottom top', scrub: true },
+      })
+        .fromTo('.journey-ridge', { yPercent: -drift }, { yPercent: drift }, 0)
+        .fromTo('.journey-shelter-contours', { yPercent: 12 }, { yPercent: -12 }, 0)
 
-      const collage = root.querySelector('.journey-life')
-      if (collage) {
-        gsap.timeline({ scrollTrigger: { trigger: collage, start: 'top 80%', end: 'top 17%', scrub: true } })
-          .fromTo('.journey-plate', { clipPath: 'inset(0% 0% 86% 0%)', yPercent: 16 }, { clipPath: 'inset(0% 0% 0% 0%)', yPercent: 0, stagger: .15, ease: 'power2.out' })
-      }
-      const invitation = root.querySelector('.journey-invitation')
-      if (invitation) {
-        gsap.fromTo('.journey-invitation-contours', { xPercent: -22, clipPath: 'inset(0% 100% 0% 0%)' }, {
-          xPercent: 0, clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
-          scrollTrigger: { trigger: invitation, start: 'top bottom', end: 'center center', scrub: true },
-        })
-      }
+      const paths = root.querySelectorAll<SVGPathElement>('.journey-invitation-contours path')
+      const lengths = Array.from(paths, path => path.getTotalLength())
+      const lengthAt = (index: number) => lengths[index]
+      gsap.fromTo(paths, { strokeDasharray: lengthAt, strokeDashoffset: lengthAt }, {
+        strokeDashoffset: 0,
+        duration: .88,
+        stagger: .025,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.journey-invitation', start: 'top 73%', once: true },
+      })
     })
     return () => media.revert()
   }, root)

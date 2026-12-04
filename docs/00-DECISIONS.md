@@ -105,3 +105,7 @@ The owner paused feature development and requested two local homepage concepts f
 ### Photographic motion study · 4 December 2026
 
 The owner requested stronger native-scroll storytelling and removal of the exterior model. Through the Door uses a portrait aperture, chapter text handoffs, a floral reveal, a photographic foothills zoom and a manipulable collage. Existing Shelter presentations use image art. Owner review precedes wider adoption of the new composition.
+
+### Through the Door motion variation
+
+The owner approved the preview's visual direction and requested more differentiated movement. Arrival retains the pinned portrait transition. Purpose blooms once on entry, Shelter uses layered parallax in the normal page flow, the gallery moves with selection, and the invitation draws its contours once.
