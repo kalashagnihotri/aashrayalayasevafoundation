@@ -113,3 +113,9 @@ The owner approved the preview's visual direction and requested more differentia
 ### Advanced motion atlas and symbolic Shelter walkthrough
 
 The owner requested the atlas experiments and explicitly asked to prototype a spatial walkthrough. The local motion lab tests a botanical rift, perspective doorway crossing, and scroll-transformed photo composition in isolation. Through the Door uses the same scenes for owner review. The 3D doorway and valley are symbolic concept imagery. Release 4 still controls the published local homepage and its photo-based Shelter.
+
+### 8 December 2026 — Cinematic homepage integration preview
+
+The owner approved starting the CMS integration with an isolated preview under `/design/cinematic`. Use the signed-in Payload draft preview and published releases as the content source. Keep the native-scroll timeline in code and preserve access to both the existing homepage and its editorial preview while the alternate homepage is reviewed. The first slice reuses the current CMS fields and has no schema migration.
+
+The cinematic controls use fixed chapter and photo slots in the homepage CMS record. Staff can edit the content, focal points and bounded scroll distances on the preview route. The chapter order, photo roles and transitions stay in code. The standard homepage keeps its existing renderer during preview review.

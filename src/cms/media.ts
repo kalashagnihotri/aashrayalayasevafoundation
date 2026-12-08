@@ -22,6 +22,8 @@ export const Media: CollectionConfig = {
     },
   },
   upload: {
+    // The CMS stores focal points on a 0–1 scale in its own fields.
+    focalPoint: false,
     staticDir: path.resolve(process.env.CMS_MEDIA_DIR || '.local/media'),
     mimeTypes: ['image/jpeg','image/png','image/webp','video/mp4'], pasteURL:false, hideRemoveFile:true,
     modifyResponseHeaders: ({headers}) => {

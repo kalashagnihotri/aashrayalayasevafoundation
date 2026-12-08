@@ -1,4 +1,6 @@
 import { illustrations, logoOptions } from '@/content/assets'
+import cinematicDefaults from '@/design/cinematic/content.json'
+import { cinematicChapters, cinematicPhotoSlots, cinematicValueLines, fitsStage, scrollLimits } from '@/design/cinematic/settings'
 import { APIError, type CollectionConfig, type Field, type GlobalConfig, type PayloadRequest } from 'payload'
 import { adminOnly, canEdit, canReview, deny, guardStaffCreate, hasRole, roles } from './access'
 import { bundledImages, defaultFooter, defaultNavigation, defaultTheme, densities, imageCrops, motionPresets, sectionKinds, sectionVariants } from './types'
@@ -9,11 +11,67 @@ const select = (name: string, values: readonly string[], defaultValue?: string):
   name, type: 'select', options: [...values], defaultValue,
 })
 const urlField: Field = { name: 'href', type: 'text', validate: (value:unknown) => !value || safeLink(value) || 'Use a public site path or an HTTPS URL.' }
+const bundledImageOptions = bundledImages.map(value => ({ value, label: illustrations.find(asset => asset.default.url === value)?.slug.replaceAll('-', ' ') ?? value }))
 const mediaFields = (): Field[] => [
   { name: 'asset', type: 'upload', relationTo: 'media', label: 'Media library image', admin: { description: 'A library image takes precedence over the bundled illustration.' } },
   {name:'focalX',type:'number',min:0,max:1,defaultValue:0.5},{name:'focalY',type:'number',min:0,max:1,defaultValue:0.5},
-  {name:'image',type:'select',options:bundledImages.map(value => ({value,label:illustrations.find(a => a.default.url === value)?.slug.replaceAll('-', ' ') ?? value}))}, text('imageAlt', 240), text('imageCaption', 400), select('imageCrop',imageCrops),
+  {name:'image',type:'select',options:bundledImageOptions}, text('imageAlt', 240), text('imageCaption', 400), select('imageCrop',imageCrops),
 ]
+
+function cinematicText(name: string, label: string, maxLength: number, multiline = false, longestWord = 24): Field {
+  const field = {
+    name, label, maxLength,
+    validate: (value: unknown) => value == null || value === '' ||
+      typeof value === 'string' && fitsStage(value.trim(), maxLength, longestWord) ||
+      `Use up to ${maxLength} characters, with words up to ${longestWord} characters.`,
+  }
+  return multiline ? { ...field, type: 'textarea' } : { ...field, type: 'text' }
+}
+
+const cinematicField: Field = {
+  name: 'cinematic', type: 'group', label: 'Cinematic homepage',
+  admin: {
+    condition: data => data.path === '/',
+    description: 'Settings apply to the cinematic preview. Leave a field blank to inherit its current content or the default for that slot.',
+  },
+  fields: [
+    { name: 'chapters', type: 'group', label: 'Chapters and scroll timing', fields: cinematicChapters.map((chapter, index): Field => ({
+      name: chapter.key, type: 'group', label: `${index + 1}. ${chapter.label}`,
+      fields: [{
+        type: 'collapsible', label: 'Copy and scroll timing', admin: { initCollapsed: true },
+        fields: [
+          cinematicText('label', 'Chapter navigation label', 36),
+          cinematicText('eyebrow', 'Eyebrow', 90),
+          ...(chapter.key === 'values'
+            ? cinematicValueLines.map((line, i) => cinematicText(line, `Animated line ${i + 1}`, 28, false, 16))
+            : [cinematicText('title', 'Heading', chapter.titleLimit)]),
+          cinematicText('body', 'Body', chapter.bodyLimit, true),
+          { name: 'scrollScreens', type: 'number', label: 'Scroll distance in screens', ...scrollLimits(chapter.key),
+            admin: { step: .05, placeholder: String(cinematicDefaults[index].scrollScreens),
+              description: `1 equals one viewport height. Allowed range ${scrollLimits(chapter.key).min}–${scrollLimits(chapter.key).max} screens.` } },
+        ],
+      }],
+    })) },
+    { name: 'photos', type: 'group', label: 'Photo slots', fields: cinematicPhotoSlots.map(slot => ({
+      name: slot.key, type: 'group', label: slot.label,
+      fields: [{
+        type: 'collapsible', label: 'Image and crop', admin: { initCollapsed: true },
+        fields: [
+          { name: 'asset', type: 'upload', relationTo: 'media', label: 'Media library image',
+            filterOptions: { mimeType: { in: ['image/jpeg', 'image/png', 'image/webp'] } },
+            admin: { description: 'A media library image takes precedence over the bundled illustration.' } },
+          { name: 'image', type: 'select', label: 'Bundled illustration', options: bundledImageOptions },
+          { ...text('imageAlt', 240), label: 'Image description' },
+          cinematicText('caption', 'Frame caption', 42),
+          { name: 'focalX', type: 'number', label: 'Horizontal focal point', min: 0, max: 1,
+            admin: { step: .01, description: 'From 0 at the left to 1 at the right.' } },
+          { name: 'focalY', type: 'number', label: 'Vertical focal point', min: 0, max: 1,
+            admin: { step: .01, description: 'From 0 at the top to 1 at the bottom.' } },
+        ],
+      }],
+    })) },
+  ],
+}
 
 export async function logChange(req: PayloadRequest, action: string, resource: string, revisionKey?: string) {
   await req.payload.create({
@@ -98,6 +156,7 @@ export const Pages: CollectionConfig = {
       ] },
       {name:'schemaVersion',type:'number',defaultValue:1, min:1, max:1, admin:{hidden:true}},
     ]},
+    cinematicField,
   ],
 }
 export const Website: GlobalConfig = {

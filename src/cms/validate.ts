@@ -1,7 +1,8 @@
 import { illustrationByUrl, logoOptions } from '@/content/assets'
+import { cinematicChapters, cinematicPhotoSlots, cinematicValueLines, fitsStage, scrollLimits, type CinematicSettings } from '@/design/cinematic/settings'
 import {
   bundledImages, defaultTheme, densities, imageCrops, motionPresets, sectionKinds, sectionVariants,
-  type PageData, type SectionData, type SiteData, type Theme,
+  type ImageData, type PageData, type SectionData, type SiteData, type Theme,
 } from './types'
 
 export class ContentError extends Error {}
@@ -79,7 +80,7 @@ export function validateTheme(input: unknown): Theme {
 }
 
 const uploadPrefix = '/api/media/file/'
-function imageData(source: Obj, preview: boolean, snapshot: boolean) {
+function imageData(source: Obj, preview: boolean, snapshot: boolean): ImageData {
   const crop = (d:Obj) => ({
     focalX:bounded(d.focalX,0.5,0,1,'horizontal focal point'),
     focalY:bounded(d.focalY,0.5,0,1,'vertical focal point'),
@@ -155,9 +156,69 @@ function section(input: unknown, preview: boolean, snapshot: boolean): SectionDa
     }),
   }
 }
+function cinematicText(value: unknown, field: string, maxLength: number, longestWord = 24) {
+  if (typeof value === 'string' && !value.trim()) return undefined
+  const text = optional(value, field, maxLength)
+  if (text && !fitsStage(text, maxLength, longestWord)) throw new ContentError(`Use shorter words in the ${field}.`)
+  return text
+}
+
+function cleanCinematic(input: unknown, preview: boolean, snapshot: boolean): CinematicSettings | undefined {
+  if (input == null) return undefined
+  const raw = object(input)
+  const chapterData = object(raw.chapters ?? {})
+  const photoData = object(raw.photos ?? {})
+  const chapters: NonNullable<CinematicSettings['chapters']> = {}
+  const photos: NonNullable<CinematicSettings['photos']> = {}
+
+  for (const chapter of cinematicChapters) {
+    const value = object(chapterData[chapter.key] ?? {})
+    const field = (name: string) => `${chapter.label} chapter ${name}`
+    const { min, max } = scrollLimits(chapter.key)
+    const copy = {
+      label: cinematicText(value.label, field('navigation label'), 36),
+      eyebrow: cinematicText(value.eyebrow, field('eyebrow'), 90),
+      title: chapter.key === 'values' ? undefined : cinematicText(value.title, field('heading'), chapter.titleLimit),
+      body: cinematicText(value.body, field('body'), chapter.bodyLimit),
+      scrollScreens: value.scrollScreens == null ? undefined : bounded(value.scrollScreens, min, min, max, field('scroll distance')),
+    }
+    const lines = chapter.key === 'values' ? Object.fromEntries(cinematicValueLines.map((line, index) => [
+      line, cinematicText(value[line], field(`line ${index + 1}`), 28, 16),
+    ])) : {}
+    if (Object.values({ ...copy, ...lines }).some(value => value !== undefined)) {
+      chapters[chapter.key] = { ...copy, ...lines }
+    }
+  }
+
+  for (const slot of cinematicPhotoSlots) {
+    const value = object(photoData[slot.key] ?? {})
+    const field = (name: string) => `${slot.label} ${name}`
+    const selected = imageData({ asset: value.asset, image: value.image }, preview, snapshot)
+    const focal = (axis: 'X' | 'Y') => {
+      const key = `focal${axis}` as const
+      if (value[key] == null) return value.asset ? selected[key] : undefined
+      return bounded(value[key], .5, 0, 1, field(`focal ${axis}`))
+    }
+    const photo = {
+      image: selected.image,
+      imageAlt: optional(value.imageAlt, field('image description'), 240) ?? selected.imageAlt,
+      caption: cinematicText(value.caption, field('frame caption'), 42),
+      focalX: focal('X'),
+      focalY: focal('Y'),
+    }
+    if (Object.values(photo).some(value => value !== undefined)) photos[slot.key] = photo
+  }
+
+  const hasChapters = Object.keys(chapters).length > 0
+  const hasPhotos = Object.keys(photos).length > 0
+  if (!hasChapters && !hasPhotos) return undefined
+  return { chapters: hasChapters ? chapters : undefined, photos: hasPhotos ? photos : undefined }
+}
+
 export function cleanPage(input: unknown, preview = false, snapshot = false): PageData {
   const p = object(input)
   if (!safePath(p.path)) throw new ContentError('Use a lowercase public page path.')
+  const cinematic = p.path === '/' ? cleanCinematic(p.cinematic, preview, snapshot) : undefined
   const sections = list(p.sections ?? [], 24, 'page sections').map(raw => {
     const item = section(raw, preview, snapshot)
     return object(raw).visible === false ? null : item
@@ -167,7 +228,7 @@ export function cleanPage(input: unknown, preview = false, snapshot = false): Pa
   return {
     path: p.path, title: words(p.title, 'page title', 220), intro: words(p.intro, 'introduction', 3000),
     eyebrow: optional(p.eyebrow, 'eyebrow', 140), description: optional(p.description, 'description', 400),
-    ...imageData(p, preview, snapshot), heroVariant:p.heroVariant ? options(p.heroVariant,['threshold','landscape'] as const,'hero layout') : undefined, heroPrimary:action(p.heroPrimary), heroSecondary:action(p.heroSecondary), sections,
+    ...imageData(p, preview, snapshot), heroVariant:p.heroVariant ? options(p.heroVariant,['threshold','landscape'] as const,'hero layout') : undefined, heroPrimary:action(p.heroPrimary), heroSecondary:action(p.heroSecondary), sections, cinematic,
   }
 }
 export function cleanSite(pageInputs: unknown[], settings: unknown, preview = false, snapshot = false): SiteData {
@@ -197,5 +258,5 @@ export function cleanSite(pageInputs: unknown[], settings: unknown, preview = fa
   return { pages, theme: validateTheme(cfg.theme ?? defaultTheme), navigation, footer: words(cfg.footer, 'footer', 600), logo, footerGroups }
 }
 export function referencedFiles(site: SiteData) {
-  return new Set(site.pages.flatMap(p => [p.image, ...p.sections.flatMap(s => [s.image,s.video,...(s.items?.map(item=>item.image) ?? [])])]).filter((s): s is string => !!s?.startsWith(uploadPrefix)).map(s => s.slice(uploadPrefix.length)))
+  return new Set(site.pages.flatMap(p => [p.image, ...Object.values(p.cinematic?.photos ?? {}).map(photo => photo.image), ...p.sections.flatMap(s => [s.image,s.video,...(s.items?.map(item=>item.image) ?? [])])]).filter((s): s is string => !!s?.startsWith(uploadPrefix)).map(s => s.slice(uploadPrefix.length)))
 }

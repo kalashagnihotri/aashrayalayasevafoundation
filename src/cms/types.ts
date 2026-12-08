@@ -1,4 +1,5 @@
 import { illustrations } from '@/content/assets'
+import type { CinematicSettings } from '@/design/cinematic/settings'
 export const sectionKinds = ['editorial', 'links', 'faq', 'gallery', 'shelter', 'pathways', 'care', 'notice', 'steps', 'stories', 'participation', 'trust', 'closing'] as const
 export const motionPresets = ['none','micro','imageReveal','headlineAccent','depth','shelterScene'] as const
 export const imageCrops = ['natural','portrait','landscape','square'] as const
@@ -51,6 +52,7 @@ export interface PageData extends ImageData {
   heroPrimary?: { href:string; label:string }
   heroSecondary?: { href:string; label:string }
   sections: SectionData[]
+  cinematic?: CinematicSettings
 }
 
 export interface Theme {

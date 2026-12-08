@@ -1,3 +1,4 @@
+import { revalidateTag } from 'next/cache'
 import { APIError, type Endpoint } from 'payload'
 import { canRelease } from './access'
 import { writeRelease } from './store'
@@ -15,6 +16,7 @@ export const releaseEndpoint: Endpoint = {
       throw new APIError('Check the release selection.',400)
     }
     const revision = await writeRelease(req.payload, req.user, body.revision, body.checksum, body.action === 'rollback' ? body.source : undefined)
+    revalidateTag('cinematic-preview-published', { expire: 0 })
     return Response.json({revision}, {headers:{'Cache-Control':'private, no-store'}})
   },
 }
